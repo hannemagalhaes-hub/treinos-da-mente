@@ -894,7 +894,7 @@ const SEC=[
 {id:'pausa',t:'Pausa',d:'Descanso visual entre módulos.',w:'Dá um descanso para os olhos e a mente entre um módulo e outro.',h:'Relaxe e siga as orientações na tela.'}]}];
 let AC=null,sound=true;
 function audio(){try{if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){}}
-function beep(f,d,pan){if(!sound||!AC)return;try{const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;g.gain.value=.12;o.connect(g);let out=g;if(AC.createStereoPanner){const p=AC.createStereoPanner();p.pan.value=pan||0;g.connect(p);out=p}out.connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}}
+function beep(f,d,pan){if(!sound||!AC)return;try{const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;g.gain.value=.12;o.connect(g);if(pan){const m=AC.createChannelMerger(2);g.connect(m,0,pan<0?0:1);m.connect(AC.destination)}else g.connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}}
 const S={log:[],total:0,run:null};
 const fmt=s=>{s=Math.round(s);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
 const view=id=>{['menu','setup','run','done'].forEach(k=>$(k).hidden=k!==id);try{const t=$(id);const y=t.getBoundingClientRect().top+scrollY-84;if(id!=='menu'||scrollY>y)scrollTo({top:Math.max(0,y),behavior:'smooth'})}catch(e){}};
