@@ -16,14 +16,20 @@ function aba_() {
   return sh;
 }
 
+// Corta o texto recebido e impede que a planilha o leia como fórmula.
+function texto_(v, max) {
+  const s = String(v || '').slice(0, max);
+  return /^\s*[=+\-@]/.test(s) ? "'" + s : s;
+}
+
 // Recebe um treino concluído enviado pelo site do paciente.
 function doPost(e) {
   try {
     const r = JSON.parse(e.postData.contents);
     aba_().appendRow([
-      String(r.t || ''), String(r.p || '').slice(0, 60), String(r.a || '').slice(0, 60),
-      String(r.m || '').slice(0, 60), String(r.d || '').slice(0, 20),
-      Number(r.s) || 0, Number(r.k) || 0, Number(r.n) || 0, String(r.o || '').slice(0, 80)
+      texto_(r.t, 40), texto_(r.p, 60), texto_(r.a, 60),
+      texto_(r.m, 60), texto_(r.d, 20),
+      Number(r.s) || 0, Number(r.k) || 0, Number(r.n) || 0, texto_(r.o, 80)
     ]);
   } catch (err) {}
   return ContentService.createTextOutput('ok');
