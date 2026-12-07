@@ -1,0 +1,47 @@
+COMO PUBLICAR O SITE BRAINWORKS TREINOS DA MENTE
+
+Conteúdo: index.html, manifest.webmanifest, sw.js, logo.png, icon-192.png, icon-512.png, apps-script.gs (este último não vai para a hospedagem).
+Suba os 6 arquivos juntos, na mesma pasta, no mesmo nível.
+
+OPÇÃO A (recomendada): subdomínio, ex.: treinos.seudominio.com.br
+1. No painel da hospedagem, crie o subdomínio "treinos".
+2. Mande os 6 arquivos para a pasta raiz desse subdomínio (public_html/treinos ou a que o painel indicar).
+3. Ative o certificado SSL (HTTPS) do subdomínio. É obrigatório para o app instalável.
+
+OPÇÃO B: pasta dentro do site atual, ex.: seudominio.com.br/treinos
+1. Crie a pasta "treinos" em public_html e suba os 6 arquivos.
+2. Se o site principal for WordPress, a pasta física tem prioridade e abre normalmente.
+
+CONFIGURAR PREÇOS E PAGAMENTO
+No index.html, procure a linha que começa com "var CFG=" e preencha:
+ precos: ex. 'Pró':'R$ 99'
+ pagamento: o link de assinatura de cada plano gerado na plataforma de cobrança.
+Para a página abrir como app, o endereço precisa estar em HTTPS.
+
+REGISTRO DE TREINOS E PROGRESSO
+O histórico de cada paciente fica no próprio aparelho e aparece em "Meu progresso".
+Para receber os treinos automaticamente numa planilha Google:
+1. Crie uma planilha nova no Google Drive.
+2. Menu Extensões > Apps Script. Apague o código e cole o conteúdo de apps-script.gs.
+3. Troque TROQUE-ESTA-SENHA por uma senha sua.
+4. Implantar > Nova implantação > tipo "App da Web".
+   Executar como: Eu. Quem pode acessar: Qualquer pessoa. Autorize quando o Google pedir.
+5. Copie o endereço da implantação (termina em /exec).
+6. No index.html, na linha "var CFG=", preencha endpoint:'ENDEREÇO' e suba o arquivo de novo.
+7. No site, o paciente digita o código dele e marca a autorização de envio.
+8. Você abre "Painel do profissional", cola o endereço, digita a senha e carrega os registros.
+Atenção: o painel pede a senha de leitura, mas não é um sistema de login completo.
+Peça o consentimento do paciente (LGPD) antes de ativar o envio.
+
+
+NOTA SOBRE AS PRATICAS DE TCC (catalogo, area "TCC e DBT")
+As 20 praticas guiadas adicionadas a partir da apostila "101 Tecnicas da Terapia Cognitivo-Comportamental" (Conceicao e Bueno, Ed. UnC, 2020), tecnicas 1 a 20, foram reescritas em linguagem propria como exercicios de autoguia. Nao reproduzem o texto da obra. Mantenha a referencia ao citar a fonte.
+
+ATUALIZACAO: mais 28 praticas guiadas de TCC (tecnicas 21 a 80 da mesma apostila), tambem reescritas em linguagem propria e autoguiadas. Foram puladas as tecnicas ja existentes no site e as que exigem aplicacao apenas com profissional (escalas de Beck, exposicao com prevencao de resposta, tecnicas de casal e familia). Total no catalogo: 148 exercicios.
+
+ATUALIZACAO 2: mais 17 praticas (tecnicas 81 a 101 da mesma apostila), reescritas em linguagem propria e autoguiadas. Puladas as tecnicas 90 e 91 (respiracao, ja existentes no site) e 92 e 93 (exposicao, so com profissional). Total: 165 exercicios. Tecnicas 1 a 101 cobertas.
+
+EXPORTACAO PROTEGIDA (CRIPTOGRAFIA)
+Todo historico exportado pelo paciente (botoes "Copiar protegido" e "Baixar protegido", no historico e ao fim de cada treino) sai criptografado com AES-GCM 256 bits, com chave derivada de uma senha escolhida pelo paciente (PBKDF2, 250 mil iteracoes). Nao existe mais exportacao em texto aberto. A senha tem no minimo 8 caracteres, nao e guardada em lugar nenhum e nao ha como recupera-la: combine-a com o profissional por outro canal (nao junto com o arquivo).
+No painel do profissional, o campo de arquivos aceita .bwenc e o campo "colar texto protegido" aceita o texto copiado; o sistema pede a senha e le os registros. Arquivos CSV antigos continuam sendo lidos.
+ATENCAO: o envio automatico para a planilha Google (opcional, com consentimento do paciente) continua indo por HTTPS ao seu Apps Script e fica armazenado na sua planilha sem criptografia propria. Proteja a planilha com acesso restrito e senha forte de leitura.
