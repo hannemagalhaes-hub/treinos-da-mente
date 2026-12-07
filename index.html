@@ -173,6 +173,7 @@ details.fold summary{cursor:pointer;font:700 16px var(--fb);letter-spacing:.06em
 
 <div class="idrow"><label for="pCod">Seu código ou nome<input id="pCod" placeholder="Código dado pelo seu profissional" autocomplete="off"></label><button class="tog" id="sSnd" type="button" aria-pressed="true">Sons: ligados</button></div>
 <label class="chk" id="pConW" for="pCon" hidden><input type="checkbox" id="pCon"><span>Autorizo o envio dos resultados dos meus treinos ao meu profissional.</span></label>
+<input id="hSearch" type="search" placeholder="Buscar treino ou necessidade (ex.: ansiedade, sono, foco)" aria-label="Buscar treino ou necessidade" autocomplete="off">
 <div id="menu"></div>
 
 <div class="pnl" id="setup" hidden>
@@ -246,7 +247,7 @@ details.fold summary{cursor:pointer;font:700 16px var(--fb);letter-spacing:.06em
 .tabs button{border:2px solid var(--ink);background:transparent;color:var(--ink);border-radius:999px;padding:9px 16px;font:600 14px var(--fb);cursor:pointer}
 .tabs button[aria-selected=true]{background:var(--ink);color:#fff}
 .cat-tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:0 0 10px}
-.cat-tools input{width:240px;max-width:100%;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:999px;padding:9px 16px;font:400 15px var(--fb)}
+.cat-tools input{width:340px;max-width:100%;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:999px;padding:9px 16px;font:400 15px var(--fb)}
 .seg{display:flex;gap:6px;flex-wrap:wrap}
 .seg button{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 14px;font:600 13px var(--fb);cursor:pointer}
 .seg button[aria-pressed=true]{border-color:var(--ink);background:var(--mint)}
@@ -261,6 +262,13 @@ details.fold summary{cursor:pointer;font:700 16px var(--fb);letter-spacing:.06em
 .ex .m{font-size:13px;color:#c9cdf2;display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:auto;padding-top:4px}
 .ex .m i{font-style:normal;background:var(--mint);color:var(--ink);border-radius:6px;padding:2px 7px;margin-right:0}
 .ex li .btn.sm{margin-top:6px;align-self:flex-start}
+.hub #hSearch{width:100%;box-sizing:border-box;background:#ffffff14;color:#fff;border:2px solid #fff3;border-radius:999px;padding:11px 18px;font:400 15px var(--fb);margin:6px 0 14px}
+.hub #hSearch::placeholder{color:#c9cdf2}
+.needs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px;align-items:center}
+.needs span{font:600 13px var(--fb);color:var(--ink)}
+.needs button{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 13px;font:600 13px var(--fb);cursor:pointer}
+.needs button[aria-pressed=true]{border-color:var(--ink);background:var(--mint)}
+.ex .m i.ar{background:#8d7be0;color:#fff}
 .note{font-size:14px;color:var(--ink2);margin-top:14px}
 .prog{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:44px}
 .prog h3{font-size:24px;margin-bottom:10px}
@@ -284,8 +292,9 @@ details.fold summary{cursor:pointer;font:700 16px var(--fb);letter-spacing:.06em
 </div>
 <div class="cat-tools">
 <div class="seg" id="ages"><button type="button" aria-pressed="true" data-g="T">Todas as idades</button><button type="button" aria-pressed="false" data-g="C">Infantil</button><button type="button" aria-pressed="false" data-g="A">Adultos</button><button type="button" aria-pressed="false" data-g="S">60+</button></div>
-<input id="q" type="search" placeholder="Buscar exercício" aria-label="Buscar exercício">
+<input id="q" type="search" placeholder="Buscar exercício ou necessidade (ex.: ansiedade, sono, foco)" aria-label="Buscar exercício ou necessidade" autocomplete="off">
 </div>
+<div class="needs" id="needs"><span>Preciso de ajuda com:</span><button type="button" data-q="ansiedade">Ansiedade</button><button type="button" data-q="preocupação">Preocupação</button><button type="button" data-q="sono">Sono</button><button type="button" data-q="foco">Foco e atenção</button><button type="button" data-q="memória">Memória</button><button type="button" data-q="tristeza">Tristeza ou desânimo</button><button type="button" data-q="raiva">Raiva e estresse</button><button type="button" data-q="autoestima">Autoestima</button><button type="button" data-q="pensamentos negativos">Pensamentos negativos</button><button type="button" data-q="relaxar">Relaxar o corpo</button></div>
 <div class="note" id="catCount" aria-live="polite"></div>
 <ul class="ex" id="exlist"></ul>
 <p class="note">Lista de trabalho para a plataforma. Tempo em minutos. Orientações alimentares e de suplementação são sempre definidas pelo profissional responsável.</p>
@@ -1385,12 +1394,36 @@ if(acc>=.8){n=Math.min(6,n+1);m='Muito bem! Subindo para '+n+' atrás.'}else if(
 api.note('Bloco '+blocks+': '+pc+'% de acerto');lab2(q,'Bloco '+blocks+' concluído: '+pc+'%',m);tm.push(setTimeout(startBlock,3500))}
 startBlock();return()=>{tm.forEach(clearTimeout);document.removeEventListener('keydown',kd);try{speechSynthesis.cancel()}catch(e){}st.style.height=''}};
 
+/* busca por exercício ou necessidade */
+window.BWSEARCH=(function(){
+var N={ansi:'ansi nervos preocup panico medo tens agita respira relax calm angust',deprim:'triste depress desanim humor ativac gratid atividad',cans:'sono dorm relax energia ativac pausa',ansied:'ansi nervos preocup panico medo tens agita respira relax calm angust',nervos:'ansi nervos preocup panico medo tens agita respira relax calm',preocup:'ansi preocup alarme hora despejo previs',panico:'ansi panico respira calm',medo:'ansi medo exposi escada temid',angust:'ansi angust calm respira',
+sono:'sono dorm inson noite relax respira luz tela',dormir:'sono dorm inson noite relax respira',inson:'sono dorm inson noite relax respira',acord:'sono dorm noite',
+foco:'foco atenc concentr distra',atenc:'foco atenc concentr distra',concentr:'foco atenc concentr distra',distra:'foco atenc concentr distra',tdah:'foco atenc concentr impuls pausa planej',
+memor:'memor lembr esquec recorda palavra',esquec:'memor lembr esquec recorda',lembr:'memor lembr esquec',
+trist:'triste depress desanim humor ativac gratid bondade conquista atividad',depress:'triste depress desanim humor ativac gratid atividad',desanim:'desanim triste humor ativac atividad conquista',humor:'humor triste depress ativac registro',vazio:'triste vazio ativac valores',apatia:'apatia desanim ativac atividad',
+raiva:'raiva irrit estress impuls pausa assert calm vulcao critica',irrit:'raiva irrit estress impuls pausa assert calm',estress:'estress tens relax respira raiva calm',explod:'raiva explod pausa vulcao calm',impuls:'impuls pausa raiva instru',
+autoestima:'autoestima autocr autocompai merito forca conquista perfeic erro valor',autocr:'autocr autocompai autoestima defesa merito',culpa:'culpa autocompai responsab torta',vergonha:'vergonha autocompai autoestima',inseguran:'autoestima forca conquista assert',
+pensament:'pensament distor crenc negativ catastrof ruminac reestrut socratic',negativ:'negativ pensament distor crenc catastrof',ruminac:'ruminac pensament preocup nuvens',catastrof:'catastrof descatastr pensament',
+relacion:'assert pedir social apoio relacion critica',comunic:'assert pedir comunic social',social:'social assert habilidades apoio',assertiv:'assert pedir social',
+aliment:'aliment prato agua cafe compras comer',comer:'aliment prato comer atencao',dieta:'aliment prato dieta',
+corpo:'corpo moviment eba bilateral sensori motor relax progressiv',dor:'corpo dor relax respira',moviment:'moviment pausa eba sensori motor',tensao:'tens relax respira corpo',relax:'relax respira corpo calma progressiv',
+luto:'perda luto gratid carta',perda:'perda luto gratid',saudade:'saudade luto carta',
+crianc:'crian infantil',filho:'crian infantil',calcul:'calcul raciocin conta',matemat:'calcul raciocin conta',
+trauma:'lembranca imagem tensao',lembranca:'lembranca imagem'};
+var STOP={de:1,da:1,do:1,das:1,dos:1,para:1,com:1,em:1,que:1,um:1,uma:1,por:1,meu:1,minha:1,eu:1,estou:1,tenho:1,nao:1,consigo:1,quero:1,preciso:1,ajuda:1,como:1,muito:1,mais:1,ficar:1,estar:1,sinto:1,sentir:1};
+function norm(s){return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'')}
+function expand(t){var o=[t];if(t.length>=3)for(var k in N)if(k.indexOf(t)===0||t.indexOf(k)===0)o=o.concat(N[k].split(' '));return o}
+function score(q,text,title){var tk=norm(q).split(/[^a-z0-9]+/).filter(function(x){return x.length>=2&&!STOP[x]});if(!tk.length)return 1;var t=' '+norm(text).replace(/[^a-z0-9]+/g,' ')+' ',ti=' '+norm(title||'').replace(/[^a-z0-9]+/g,' ')+' ',sc=0;
+for(var i=0;i<tk.length;i++){var ex=expand(tk[i]);for(var j=0;j<ex.length;j++){if(t.indexOf(' '+ex[j])>=0){sc+=1;if(ti.indexOf(' '+ex[j])>=0)sc+=2}}}return sc}
+return{score:score,norm:norm}})();
+
 /* interface */
-function menu(){const m=$('menu');m.textContent='';
-SEC.forEach(s=>{if(s.fold){const dt=document.createElement('details');dt.className='fold';const sm=document.createElement('summary');sm.textContent=s.t;dt.appendChild(sm);const g=document.createElement('div');g.className='mods';s.m.forEach(x=>{x.area=s.t;const b=document.createElement('button');b.type='button';b.className='mod';const t=document.createElement('b');t.textContent=x.t;const d=document.createElement('span');d.textContent=x.d;b.append(t,d);b.onclick=()=>setup(x);g.appendChild(b)});dt.appendChild(g);m.appendChild(dt);return}const h=document.createElement('h3');h.textContent=s.t;m.appendChild(h);
+function menu(){const m=$('menu');m.textContent='';const hq=($('hSearch')||{}).value||'';let shown=0;const ms=s=>{if(!hq)return s.m||[];return(s.m||[]).map(x=>({x:x,k:BWSEARCH.score(hq,x.t+' '+x.d+' '+(x.w||'')+' '+s.t,x.t)})).filter(o=>o.k>0).sort((a,b)=>b.k-a.k).map(o=>o.x)};
+SEC.forEach(s=>{if(hq&&(s.soon||!ms(s).length))return;shown+=ms(s).length;if(s.fold){const dt=document.createElement('details');dt.className='fold';if(hq)dt.open=true;const sm=document.createElement('summary');sm.textContent=s.t;dt.appendChild(sm);const g=document.createElement('div');g.className='mods';ms(s).forEach(x=>{x.area=s.t;const b=document.createElement('button');b.type='button';b.className='mod';const t=document.createElement('b');t.textContent=x.t;const d=document.createElement('span');d.textContent=x.d;b.append(t,d);b.onclick=()=>setup(x);g.appendChild(b)});dt.appendChild(g);m.appendChild(dt);return}const h=document.createElement('h3');h.textContent=s.t;m.appendChild(h);
 if(s.soon){const p=document.createElement('p');p.className='soon';p.textContent='Em breve.';m.appendChild(p);return}
 const g=document.createElement('div');g.className='mods';
-s.m.forEach(x=>{x.area=s.t;const b=document.createElement('button');b.type='button';b.className='mod';const t=document.createElement('b');t.textContent=x.t;const d=document.createElement('span');d.textContent=x.d;b.append(t,d);b.onclick=()=>setup(x);g.appendChild(b)});m.appendChild(g)});
+ms(s).forEach(x=>{x.area=s.t;const b=document.createElement('button');b.type='button';b.className='mod';const t=document.createElement('b');t.textContent=x.t;const d=document.createElement('span');d.textContent=x.d;b.append(t,d);b.onclick=()=>setup(x);g.appendChild(b)});m.appendChild(g)});
+if(hq&&!shown){const e=document.createElement('p');e.className='hint';e.textContent='Nenhum treino encontrado. Tente outra palavra, como ansiedade, sono ou foco.';m.appendChild(e)}
 const l=document.createElement('p');l.className='hint';l.id='last';l.style.marginTop='14px';l.setAttribute('aria-live','polite');m.appendChild(l);
 const f=document.createElement('button');f.type='button';f.id='fin';f.className='btn sig';f.textContent='Finalizar sessão';f.style.marginTop='10px';f.hidden=!S.log.length;f.onclick=done;m.appendChild(f)}
 let sel=null,dur=3,dif=1;
@@ -1416,7 +1449,7 @@ const tb=$('dRows');tb.textContent='';L.forEach(x=>{const tr=document.createElem
 $('dMsg').textContent='';view('done')}
 function csv(){return BWREC.toCSV(S.log.map(x=>x.rec))}
 $('suCancel').onclick=()=>view('menu');
-$('suGo').onclick=start;
+$('suGo').onclick=start;if($('hSearch'))$('hSearch').oninput=menu;
 $('rStop').onclick=finish;
 $('sSnd').onclick=function(){sound=!sound;this.setAttribute('aria-pressed',sound);this.textContent='Sons: '+(sound?'ligados':'desligados')};
 $('dCp').onclick=()=>BWC.out(csv(),'copy','treino-'+new Date().toISOString().slice(0,10),t=>$('dMsg').textContent=t);
@@ -1604,28 +1637,32 @@ Object.assign(GD,{"Agenda da minha sessão":[["Liste os assuntos","Escreva tudo 
 (function(){var secs=[];AREAS.forEach(function(a,ai){var m=[];EX.forEach(function(x,n){var t=x[1].trim();if(x[0]===ai&&GD[t]&&!PLAY[n]){var id='gp'+n;PLAY[n]=id;m.push({id:id,t:t,d:x[2],w:PUR[n],h:'Siga os passos na tela. Se sentir muito desconforto, pare e fale com o seu profissional. Em risco de vida: CVV 188 ou SAMU 192.',guided:1,steps:GD[t]})}});if(m.length)secs.push({t:a+' · práticas guiadas',m:m,fold:1})});window.BWRUN.guided(secs)})();
 var AGE={C:'Infantil',A:'Adultos',S:'60+'},ca=0,cg='T',cq='';
 var tabsEl=document.querySelectorAll('#tabs button'),ageEl=document.querySelectorAll('#ages button'),lst=document.getElementById('exlist'),cnt=document.getElementById('catCount'),qEl=document.getElementById('q');
-function norm(s){return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'')}
+var AN=[].map.call(tabsEl,function(b){return b.textContent});AN.shift();
 function renderCat(){
-var out=[];
-EX.forEach(function(x){
-if(ca>=0&&x[0]!==ca)return;
+var out=[],sc={};
+EX.forEach(function(x,n){
+if(!cq&&ca>=0&&x[0]!==ca)return;
 if(cg!=='T'&&x[3].indexOf(cg)<0)return;
-if(cq&&norm(x[1]+' '+x[2]+' '+PUR[EX.indexOf(x)]).indexOf(cq)<0)return;
+if(cq){var k=BWSEARCH.score(cq,x[1]+' '+x[2]+' '+PUR[n]+' '+AN[x[0]],x[1]);if(!k)return;sc[n]=k}
 out.push(x)});
+if(cq)out.sort(function(a,b){return sc[EX.indexOf(b)]-sc[EX.indexOf(a)]});
 lst.textContent='';
 out.forEach(function(x){
 var li=document.createElement('li');
 var b=document.createElement('b');b.textContent=x[1];
 var d=document.createElement('span');d.className='d';d.textContent=x[2];var w=document.createElement('em');w.className='why';var wb=document.createElement('b');wb.textContent='Serve para: ';w.appendChild(wb);w.appendChild(document.createTextNode(PUR[EX.indexOf(x)]));d.appendChild(w);
 var m=document.createElement('span');m.className='m';
+if(cq){var ar=document.createElement('i');ar.className='ar';ar.textContent=AN[x[0]];m.appendChild(ar)}
 x[3].split('').forEach(function(k){var i=document.createElement('i');i.textContent=AGE[k];m.appendChild(i)});
 m.appendChild(document.createTextNode(x[4]+' min'));
 li.appendChild(b);li.appendChild(d);li.appendChild(m);var pid=PLAY[EX.indexOf(x)];if(pid){var tb=document.createElement('button');tb.type='button';tb.className='btn sig sm';tb.textContent=/^gp\d+$/.test(pid)?'Praticar agora':'Treinar agora';tb.onclick=function(){window.BWRUN.open(pid)};li.appendChild(tb)}else{}lst.appendChild(li)});
-cnt.textContent=out.length+' de '+EX.length+' exercícios';
-if(!out.length){var e=document.createElement('li');e.style.display='block';e.textContent='Nenhum exercício encontrado. Tente outra palavra ou faixa etária.';lst.appendChild(e)}}
+cnt.textContent=out.length+' de '+EX.length+' exercícios'+(cq?' · buscando em todas as áreas':'');
+if(!out.length){var e=document.createElement('li');e.style.display='block';e.textContent='Nenhum exercício encontrado. Tente outra palavra, como ansiedade, sono ou foco, ou mude a faixa etária.';lst.appendChild(e)}}
 tabsEl.forEach(function(b){b.addEventListener('click',function(){ca=+b.dataset.a;tabsEl.forEach(function(x){x.setAttribute('aria-selected',x===b)});renderCat()})});
 ageEl.forEach(function(b){b.addEventListener('click',function(){cg=b.dataset.g;ageEl.forEach(function(x){x.setAttribute('aria-pressed',x===b)});renderCat()})});
-qEl.addEventListener('input',function(){cq=norm(qEl.value.trim());renderCat()});
+function syncChips(){document.querySelectorAll('#needs button').forEach(function(b){b.setAttribute('aria-pressed',!!cq&&BWSEARCH.norm(b.dataset.q)===cq)})}
+qEl.addEventListener('input',function(){cq=BWSEARCH.norm(qEl.value.trim());syncChips();renderCat()});
+document.querySelectorAll('#needs button').forEach(function(b){b.addEventListener('click',function(){var same=cq===BWSEARCH.norm(b.dataset.q);qEl.value=same?'':b.dataset.q;cq=BWSEARCH.norm(qEl.value);syncChips();renderCat()})});
 renderCat();
 function $(id){return document.getElementById(id)}
 document.querySelectorAll('[data-preco]').forEach(function(e){var v=CFG.precos[e.dataset.preco];e.textContent=v?v+' por mês':'Valor a definir'});

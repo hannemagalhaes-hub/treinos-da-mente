@@ -47,3 +47,5 @@ No painel do profissional, o campo de arquivos aceita .bwenc e o campo "colar te
 ATENCAO: o envio automatico para a planilha Google (opcional, com consentimento do paciente) continua indo por HTTPS ao seu Apps Script e fica armazenado na sua planilha sem criptografia propria. Proteja a planilha com acesso restrito e senha forte de leitura.
 
 NOVO EXERCICIO: Treinamento dual n-back (area Funcoes executivas). Grade 3x3 com um quadrado que acende e uma letra falada (voz do aparelho, pt-BR; sem som, a letra aparece no quadrado). Botoes POSICAO igual e LETRA igual (teclas A e L). Blocos de 20 + n itens; sobe de nivel com 80% ou mais de acertos e desce com menos de 50%. Total: 166 exercicios.
+
+BUSCA POR NECESSIDADE: o campo de busca do catalogo e o do painel de treinos entendem necessidades e sinonimos (ex.: "ansiedade", "nao consigo dormir", "esquecimento", "raiva", "tristeza"). No catalogo a busca vasculha todas as areas, ordena pelos mais relevantes e ha botoes rapidos em "Preciso de ajuda com". Para incluir novos sinonimos, edite a lista N dentro de window.BWSEARCH no index.html.
