@@ -50,7 +50,7 @@ a{color:inherit}p{margin:0}
 <header class="nav"><div class="wrap">
 <a class="logo" href="#topo"><img class="mk" src="logo.png" alt="BrainWorks Psicologia e Neuromodulação" width="38" height="38"><span>Brain<b>Works</b> · Treinos da Mente</span></a>
 <ul><li><a href="#demo">Treinar</a></li><li><a href="#progresso">Progresso</a></li><li><a href="#treinos">Catálogo</a></li><li><a href="#como">Como funciona</a></li><li><a href="#planos">Planos</a></li><li><a href="#app">App</a></li><li><a href="#duvidas">Dúvidas</a></li></ul>
-<a class="btn sm sig" href="#contato">Contratar</a>
+<a class="btn sm sig" href="#contato" data-paciente="1">Quero treinar</a>
 </div></header>
 
 <style>
@@ -59,24 +59,21 @@ a{color:inherit}p{margin:0}
 .hero h1{font-size:clamp(38px,7vw,76px);font-weight:800;letter-spacing:-.025em;max-width:15ch;margin:14px 0 18px}
 .hero h1 em{font-style:normal;background:linear-gradient(transparent 62%,var(--mint) 62%)}
 .hero p.lead{font-size:19px;color:var(--ink2);max-width:52ch}
-.doors{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:30px 0 0;max-width:640px}
+.doors{display:grid;grid-template-columns:1fr;gap:14px;margin:30px 0 0;max-width:320px}
 .door{display:block;text-decoration:none;border:2px solid var(--ink);border-radius:18px;padding:18px;background:var(--card);transition:transform .15s}
 .door:hover{transform:translateY(-3px)}
 .door small{display:block;font:600 12px var(--fb);letter-spacing:.1em;text-transform:uppercase;color:var(--ink2)}
 .door strong{display:block;font:700 21px var(--fd);margin:4px 0}
 .door span{font-size:14px;color:var(--ink2)}
-.door.pro{background:var(--ink);color:#fff}.door.pro small,.door.pro span{color:#c9cdf2}
 .eeg{display:block;width:100%;height:150px;margin-top:34px}
-@media(max-width:560px){.doors{grid-template-columns:1fr}}
 </style>
 <section class="hero" id="topo"><div class="wrap" style="position:relative">
 <img class="hero-logo" src="logo.png" alt="BrainWorks Psicologia e Neuromodulação" width="290" height="290">
 <div class="eyebrow">Neurociência aplicada ao dia a dia</div>
 <h1>Treine a mente <em>entre uma sessão e outra</em></h1>
-<p class="lead">Exercícios de atenção, memória, regulação emocional e sono, criados por uma neuropsicóloga clínica. Para o paciente praticar em casa e para outros profissionais oferecerem com a própria marca.</p>
+<p class="lead">Exercícios de atenção, memória, regulação emocional e sono, criados por uma neuropsicóloga clínica, para você praticar em casa.</p>
 <div class="doors">
 <a class="door" href="#contato" data-paciente="1"><small>Sou paciente</small><strong>Quero treinar</strong><span>Exercícios guiados no celular, sem instalar nada.</span></a>
-<a class="door pro" href="#contato" data-pro="1"><small>Sou profissional</small><strong>Quero oferecer</strong><span>Página própria com sua identidade visual.</span></a>
 </div>
 </div>
 <canvas class="eeg" id="eeg" aria-hidden="true"></canvas>
@@ -308,7 +305,7 @@ details.fold summary{cursor:pointer;font:700 16px var(--fb);letter-spacing:.06em
 <style>
 .two{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:34px}
 .col{border-radius:24px;padding:30px;min-width:0}
-.col.p{background:var(--mint)}.col.f{background:var(--card);border:2px solid var(--ink)}
+.col.p{background:var(--mint)}
 .col h3{font-size:28px;margin-bottom:6px}
 .col ol{margin:18px 0 22px;padding:0;list-style:none;counter-reset:s;display:grid;gap:14px}
 .col li{counter-increment:s;padding-left:44px;position:relative}
@@ -318,7 +315,7 @@ details.fold summary{cursor:pointer;font:700 16px var(--fb);letter-spacing:.06em
 </style>
 <section class="sec" id="como" style="padding-top:0"><div class="wrap">
 <h2>Como funciona</h2>
-<div class="two">
+<div class="two" style="grid-template-columns:minmax(0,620px)">
 <div class="col p" id="paciente">
 <h3>Para o paciente</h3>
 <p>Seu terapeuta indica os treinos e você pratica no seu ritmo.</p>
@@ -328,16 +325,6 @@ details.fold summary{cursor:pointer;font:700 16px var(--fb);letter-spacing:.06em
 <li><b>Registre e envie</b>O diário e o relatório chegam ao seu profissional antes da sessão.</li>
 </ol>
 <a class="btn" href="#contato" data-paciente="1">Quero treinar com a BrainWorks</a>
-</div>
-<div class="col f" id="profissional">
-<h3>Para o profissional</h3>
-<p>Você entrega uma ferramenta de treino com a sua identidade.</p>
-<ol>
-<li><b>Envie sua marca e escolha o plano</b>Logo, cores e nome do consultório.</li>
-<li><b>Receba sua página</b>Endereço próprio, pronto para enviar aos pacientes.</li>
-<li><b>Acompanhe os relatórios</b>Veja o que cada paciente praticou e use na sessão.</li>
-</ol>
-<a class="btn sig" href="#contato" data-pro="1">Quero oferecer aos meus pacientes</a>
 </div>
 </div>
 </div></section>
@@ -354,7 +341,6 @@ details.fold summary{cursor:pointer;font:700 16px var(--fb);letter-spacing:.06em
 <h2>Por que usar</h2>
 <div class="why">
 <div><h3>Base clínica</h3><p>Conteúdo organizado por quem atende em psicoterapia, neurofeedback e neuromodulação.</p></div>
-<div><h3>Marca própria</h3><p>O profissional entrega o treino com seu nome, logo e cores.</p></div>
 <div><h3>Relatório para a sessão</h3><p>O paciente registra a prática e o profissional chega à consulta com dados.</p></div>
 <div><h3>Privacidade</h3><p>Cada paciente acessa apenas a própria página.</p></div>
 <div><h3>Funciona como app</h3><p>Abre pelo link e pode ficar na tela inicial do celular.</p></div>
@@ -372,25 +358,16 @@ details.fold summary{cursor:pointer;font:700 16px var(--fb);letter-spacing:.06em
 .plan .price{font:700 15px var(--fb);color:var(--ink2);border-top:1px dashed var(--line);border-bottom:1px dashed var(--line);padding:10px 0}
 .plan ul{margin:0;padding:0 0 0 18px;display:grid;align-content:start;gap:8px;flex:1;font-size:15.5px}
 .plan em{font-style:normal;font-size:12px;font-weight:600;background:#fde3e0;color:#a32a22;border-radius:6px;padding:1px 6px;margin-left:4px;white-space:nowrap}
-.pf{margin-top:34px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;background:var(--mint);border-radius:20px;padding:22px 26px}
-.pf b{font:700 20px var(--fd)}
 @media(max-width:700px){.plans{grid-template-columns:1fr}.plan.hi{box-shadow:5px 5px 0 var(--ink)}}
 </style>
 <section class="sec" id="planos" style="background:#e6e8f4"><div class="wrap">
-<h2>Planos para profissionais</h2>
+<h2>Plano do paciente</h2>
 <p class="sub">Assinatura mensal.</p>
-<div class="plans">
-<div class="plan"><h3>Essencial</h3><div class="for">Para usar durante a sessão</div><div class="price" data-preco="Essencial">Valor a definir</div>
-<ul><li>Um kit à escolha: Infantil, Adultos ou 60+</li><li>Atenção, memória, controle de impulso e planejamento</li><li>Emoções, TCC e forças pessoais, com cartas de conversa</li><li>Botão "Novo paciente" que limpa a tela entre atendimentos, sem salvar nada</li><li>Página inicial do paciente com a marca BrainWorks</li></ul>
-<a class="btn alt" href="#contato" data-plano="Essencial">Quero este plano</a></div>
-<div class="plan hi"><span class="badge">Mais indicado</span><h3>Pró</h3><div class="for">Sua marca e acompanhamento</div><div class="price" data-preco="Pró">Valor a definir</div>
-<ul><li>Página própria com seu logo, site, e-mail e WhatsApp</li><li>Catálogo completo de todas as áreas</li><li>Relatório da prática em arquivo protegido por senha, enviado pelo paciente por WhatsApp ou e-mail</li><li>Painel para ler os relatórios e ver o progresso de cada paciente</li></ul>
-<a class="btn sig" href="#contato" data-plano="Pró">Quero este plano</a></div>
-<div class="plan"><h3>Clínica</h3><div class="for">O mais completo, para equipes e clínicas</div><div class="price" data-preco="Clínica">Valor a definir</div>
-<ul><li>Tudo do Pró</li><li>Um, dois ou os três kits de idade</li><li>Exercícios sob medida para o seu paciente</li><li>Indicado para clínicas com mais de um profissional</li><li>Videochamada de implantação</li></ul>
-<a class="btn alt" href="#contato" data-plano="Clínica">Quero este plano</a></div>
+<div class="plans" style="grid-template-columns:minmax(0,420px)">
+<div class="plan hi"><h3>Treinos da Mente</h3><div class="for">Para praticar em casa, entre as sessões</div><div class="price" data-preco="Paciente">Valor a definir</div>
+<ul><li>Acesso a todos os exercícios: cognitivo, respiração, EBA, sensoriomotor, sono, emoções e hábitos</li><li>Versões Infantil, Adultos e 60+</li><li>Histórico e gráficos de progresso</li><li>Relatório da prática em arquivo protegido por senha, para enviar ao seu profissional</li></ul>
+<a class="btn sig" href="#contato" data-paciente="1">Quero este plano</a></div>
 </div>
-<div class="pf"><div><b>Sou paciente da BrainWorks</b><br>Você também pode contratar direto: escolha o plano e comece a treinar.</div><a class="btn" href="#contato" data-paciente="1">Escolher meu plano</a></div>
 </div></section>
 
 <style>
@@ -407,7 +384,6 @@ details.fold summary{cursor:pointer;font:700 16px var(--fb);letter-spacing:.06em
 <details><summary>Preciso instalar algum aplicativo?</summary><p>Não. O paciente abre o link no navegador e, se quiser, adiciona à tela inicial do celular.</p></details>
 <details><summary>Isso substitui terapia ou avaliação?</summary><p>Não. Os treinos são um apoio entre as sessões e não fazem diagnóstico nem tratamento por si só.</p></details>
 <details><summary>Quem vê os relatórios do paciente?</summary><p>Somente o profissional responsável por aquele paciente.</p></details>
-<details><summary>Posso colocar minha marca?</summary><p>Sim, nos planos para profissionais: logo, cores e nome do consultório.</p></details>
 <details><summary>Como funciona o pagamento?</summary><p>Será definido junto com os valores dos planos. Fale com a clínica para receber as condições.</p></details>
 <details><summary>Há versões para crianças e pessoas idosas?</summary><p>Sim, o conteúdo é adaptado por faixa etária.</p></details>
 </div>
@@ -472,107 +448,12 @@ legend{font:700 19px var(--fd);margin-bottom:8px;padding:0}
 .out pre{white-space:pre-wrap;font:400 14.5px/1.5 var(--fb);margin:0;color:#e6e8ff;word-break:break-word}
 .row{display:flex;flex-wrap:wrap;gap:10px}
 .info{font-size:15px;color:#c9cdf2;line-height:1.6;margin-top:26px}
-#logoPrev{max-height:64px;max-width:160px;border-radius:8px;background:#fff;padding:4px;display:none}
 @media(max-width:600px){.g2{grid-template-columns:1fr}}
 </style>
 <section class="sec contact" id="contato"><div class="wrap">
-<h2>Contratar ou falar com a gente</h2>
-<p class="sub">Profissionais contratam em cinco passos. Pacientes aderem em três passos, por R$ 30,00 por mês.</p>
-<div class="tabs" id="mode">
-<button type="button" aria-selected="true" data-m="pro">Sou profissional: contratar</button>
-<button type="button" aria-selected="false" data-m="pac">Sou paciente: escolher plano</button>
-</div>
-
-<div id="proFlow" class="box2">
-<ol class="steps" id="steps"><li class="on">Plano</li><li>Sua página</li><li>Nota fiscal</li><li>Contrato</li><li>Pagamento</li></ol>
-
-<div class="step" data-s="1">
-<fieldset><legend>Escolha o plano</legend>
-<label class="opt"><input type="radio" name="plano" value="Essencial"><span><b>Essencial</b><small>Uso na sessão, um kit, página inicial do paciente</small></span></label>
-<label class="opt"><input type="radio" name="plano" value="Pró" checked><span><b>Pró</b><small>Página com sua marca, catálogo completo, relatórios</small></span></label>
-<label class="opt"><input type="radio" name="plano" value="Clínica"><span><b>Clínica</b><small>Tudo do Pró, até três kits, exercícios sob medida e recursos extras</small></span></label>
-</fieldset>
-<fieldset><legend>Kit de exercícios</legend>
-<label class="opt"><input type="checkbox" name="kit" value="Infantil"><span><b>Infantil</b></span></label>
-<label class="opt"><input type="checkbox" name="kit" value="Adultos" checked><span><b>Adultos</b></span></label>
-<label class="opt"><input type="checkbox" name="kit" value="60+"><span><b>60+</b></span></label>
-<div class="hint" id="kitHint">Nos planos Essencial e Pró você escolhe um kit. No Clínica, escolha um, dois ou os três.</div>
-</fieldset>
-</div>
-
-<div class="step" data-s="2" hidden>
-<fieldset><legend>Dados da sua página</legend>
-<label for="nomeExib">Nome de exibição<input id="nomeExib" required autocomplete="organization" placeholder="Como aparece para o paciente"></label>
-<label for="registro">Registro profissional (opcional)<input id="registro" placeholder="Ex.: CRP 06/000000"></label>
-<label for="slug">Nome do link<input id="slug" required pattern="[a-z0-9\-]{3,30}" data-msg="Use de 3 a 30 letras minúsculas, números ou hífen no nome do link." placeholder="seu-nome"></label>
-<div class="hint" id="slugPrev">O endereço da sua página terá o final /seu-nome</div>
-<div class="g2">
-<label for="whats">WhatsApp<input id="whats" required inputmode="tel" autocomplete="tel" placeholder="(12) 90000-0000" data-msg="Informe o WhatsApp com DDD."></label>
-<label for="email">E-mail<input id="email" type="email" required autocomplete="email" placeholder="voce@exemplo.com"></label>
-</div>
-<label for="site">Site ou Instagram (opcional)<input id="site"></label>
-<div class="g2">
-<label for="cor">Cor principal<input id="cor" type="color" value="#1a1d4a"></label>
-<label for="logo">Logo (opcional)<input id="logo" type="file" accept="image/*"></label>
-</div>
-<img id="logoPrev" alt="Prévia do logo">
-<div class="hint">Sem logo, usamos as suas iniciais. Se enviar um logo, anexe o arquivo na conversa do WhatsApp depois de enviar o pedido.</div>
-</fieldset>
-</div>
-
-<div class="step" data-s="3" hidden>
-<fieldset><legend>Dados para nota fiscal</legend>
-<label for="nomeNf">Nome completo<input id="nomeNf" required autocomplete="name"></label>
-<div class="g2">
-<label for="cpf">CPF<input id="cpf" required inputmode="numeric" placeholder="000.000.000-00" data-msg="Informe o CPF completo."></label>
-<label for="cep">CEP<input id="cep" required inputmode="numeric" placeholder="00000-000" autocomplete="postal-code" data-msg="Informe o CEP com 8 números."></label>
-</div>
-<label for="end">Endereço completo<input id="end" required autocomplete="street-address" placeholder="Rua, número, complemento, cidade e estado"></label>
-<div class="hint">Os dados ficam só no seu aparelho e vão para a clínica apenas quando você enviar o pedido.</div>
-</fieldset>
-</div>
-
-<div class="step" data-s="4" hidden>
-<fieldset><legend>Contrato e consentimento</legend>
-<details class="contract"><summary>Ler o contrato de licença</summary>
-<ol>
-<li>Objeto: licença de uso não exclusiva da plataforma Treinos da Mente, com a identidade visual do licenciado, enquanto a assinatura estiver ativa.</li>
-<li>Assinatura mensal com renovação automática. Reajuste de valores com aviso mínimo de 30 dias.</li>
-<li>Arrependimento: reembolso integral se o cancelamento ocorrer em até 7 dias da contratação.</li>
-<li>Cancelamento a qualquer momento, sem multa. O acesso segue até o fim do período já pago, sem reembolso proporcional.</li>
-<li>Inadimplência: o acesso pode ser suspenso após 10 dias de atraso e volta com o pagamento.</li>
-<li>Uso clínico: a plataforma é apoio entre sessões e não substitui avaliação, diagnóstico nem psicoterapia. A responsabilidade técnica e ética é do profissional.</li>
-<li>Dados: o profissional é o responsável pelos dados dos seus pacientes, conforme a LGPD. A BrainWorks trata os dados cadastrais apenas para criar a página e emitir a nota fiscal.</li>
-<li>Propriedade intelectual: o conteúdo da plataforma permanece da BrainWorks. É proibido copiar ou revender.</li>
-</ol>
-<p class="hint" style="margin-top:10px">Texto-modelo. Peça a revisão de um advogado antes de usar com clientes.</p>
-</details>
-<label class="chk" for="okContrato"><input type="checkbox" id="okContrato" required data-msg="Aceite o contrato para continuar."><span>Li e aceito o contrato de licença.</span></label>
-<label class="chk" for="okDados"><input type="checkbox" id="okDados" required data-msg="Autorize o uso dos dados para continuar."><span>Autorizo o uso dos meus dados para criar a página e emitir a nota fiscal.</span></label>
-</fieldset>
-</div>
-
-<div class="step" data-s="5" hidden>
-<fieldset><legend>Revise, envie e pague</legend>
-<div class="out"><pre id="sum"></pre></div>
-<div class="row">
-<a class="btn sig" id="waPro" href="#contato">1. Enviar pedido pelo WhatsApp</a>
-<button class="btn alt" id="cpPro" type="button">Copiar pedido</button>
-</div>
-<div class="out">
-<b>2. Pagamento da assinatura</b>
-<p class="hint" style="margin:6px 0 10px">A cobrança é mensal e recorrente. Você escolhe a forma de pagamento na tela da plataforma de cobrança.</p>
-<a class="btn sig" id="payBtn" href="#contato" hidden>Ir para o pagamento</a>
-<p class="hint" id="payNote">O link de pagamento do seu plano será enviado pela clínica na conversa do WhatsApp, junto com o prazo para a sua página ficar pronta.</p>
-</div>
-</fieldset>
-</div>
-
-<div class="err" id="err" role="alert"></div>
-<div class="nav2"><button class="btn alt" type="button" id="back" hidden>Voltar</button><button class="btn sig" type="button" id="next">Continuar</button></div>
-</div>
-
-<div id="pacFlow" class="box2" hidden>
+<h2>Aderir ou falar com a gente</h2>
+<p class="sub">A adesão tem três passos, por R$ 30,00 por mês.</p>
+<div id="pacFlow" class="box2">
 <ol class="steps" id="pSteps"><li class="on">Plano</li><li>Seus dados</li><li>Pagamento</li></ol>
 <div id="pp1">
 <fieldset><legend>Seu plano</legend>
@@ -657,7 +538,7 @@ function wave(off,amp,col,lw,fr){cx.beginPath();for(var x=0;x<=W;x+=3){var y=H/2
 function draw(){cx.clearRect(0,0,W,H);wave(0,26,'#cfeee6',10,.011);wave(1.2,22,'#9aa0d6',2,.014);wave(2.4,30,'#e8453c',3,.009);if(!reduce){t+=.025;requestAnimationFrame(draw)}}
 size();draw();addEventListener('resize',function(){size();if(reduce)draw()});
 /* Registros e progresso */
-var CFG={whats:'5512996729851',precos:{'Essencial':'R$ 50,00','Pró':'R$ 60,00','Clínica':'R$ 70,00'},pagamento:{'Essencial':'https://www.asaas.com/000/c/mnpbgyt2clw0d5rt','Pró':'https://www.asaas.com/000/c/6n0x049bctdjv5hi','Clínica':'https://www.asaas.com/000/c/yt4tu7gd2wycsoir'},precosPac:{'Paciente':'R$ 30,00'},pagamentoPac:{'Paciente':'https://www.asaas.com/000/c/4zeikcwqakh5fv7m'},codigos:["fc6a7fdf0b7b037a07ce696dc8332b4c8d961a01b0dfa5c896613e109582f987", "a009f4dc80169dc4a38196849c1f38acf287713d31ae0cbd39aa593752e2ef6b", "d9c6917de6e7ccfe30fe5af9cf2d08ec6d74b27186db2bf85753938f3d10922e", "ad0bd090f1a3245f78a409f1b2632c2b846d54a93d2d3a0accb1f46b8ab2645e", "67d5ce4435c161b9a9e44cb5d1596bb3ccaad596bcf3816640b9cf9a273bd146", "b4ce0893dbe296eeff04b89e63326adc2bd62fd5544f876967e0312c604e5405", "0e07009a3652a20a7d259130389f472290eba37de9676bbeb7ec9a0272f38b06", "17e3bde65243b758a9cccd91febbcde5d61dc6ea5c3fc35c0e956a9608b08c9e", "a1d9d3109f5a40611829d83bae912c6e6316ee18394da677776d29b67eafd3b2", "538d5c546c1af79894478b7278af029815a7a086b2409727c7549f5389a0fec6", "2a29ea8d99510dcc4ed2de0f5dfaaea710c557f69b8cdc8761646eacdccd5836", "94fdf58da5f0c7a0ac6ff1737631cfa89c4d49a287da1c043e6c0ca21680bee2", "539fe488d2721419e66cb7199f8ed6654514c8f97efffcfc3fb1ac7443d90a19", "31feff85b53044ac2e4f13573e7db9447afb5dbfb5770cd6fc5cfe555820e65e", "176ba72983f74c9ab349b593330af86480ce80fe7ac1fa0d1cc094510b7c9c5a", "356b4e3760f8ebeb4ebaa9fd00390881d7453462436e2300c8434e77e6dc69e2", "7e1be65bf567284be0338afe7cec7d5bd090fa0f00623db7fd5e57e7ae9ab27d", "731695a3e241ad013cf9d48b2dc58a3d764d9a4e62de29024b10ead3d10426dd", "02eb2e744ed6293f68f56c18839165b8ddde39fa493278cdec3912e53769c1c3", "f3a83676ca2987d29a0890657390719f466dda20d79b505e3b079a55278f5a79", "ae419c9ea31eebd3598538812ab200df3e8d70666b48b7c4d5758e18f3c3ad73", "0deeffc60d1342474af501454ed7be5af9a8b0c0841e8da90c02e3da1cca62e1", "b94717e45ad3d2d6f26d89073caff744ca4af1bd537ea17307688b134518fb0d", "10f1df79ede75d6c2b9904df7d48ca06b9250a70b8e5a79438bf6ae29fab0aa2", "ebd202c0f93ed73dffadd40ed7e966ea9ed8d860f50a2facb7b955132253874b", "ae5aa3364b1e497d024f84b69f0cd59c0352a04e2f910ab36294d5431bb03ac2", "a3b4f8d96825e54305a9703da2c8079b8971a64409c7e7590867206a93406a6c", "58091ebb7efd9e0ea4813376844f3d6b44101ebcfbf71396408af64a5070669e", "b8e87abb692e4097d8f736a86c3def4c6bda62f8897a77d574705706aa22e015", "4aa305811d01aba72e2029d497e33356fe598fd66e6e9a47a1643c1373cc39f3", "b416d0e011cee3a50dfe07e056526b68a1d2bb0e9e02bbbe96f5fae33f56ede6", "ba30ad0263e2bb6c3e42ac1d9e9bfc37cbd3fa7548c9cf8899c58330fc0852aa", "becb2f0024f364eba49546f373b753f97ab48e9f799b7979ee6ad3e557fc835b", "8c330e0c4aaf5f04c68664825ba96cdfdb1a561591da439c4ebdf33cf9f2d4ee", "2b4241bc91416b2b6e7d5553ff575802bae4c5d4a480be3384a4c03e39e2fa3b", "c8f4e5ea861b6ac20a1503666924e25452d8994d0648e3a118cf4c9278671409", "0bebd8f922413dcdaefc354b7aa8b862e124be7ba22340366b8869173c3a9f85", "836e4f4c2b04b03a0a525949644b256b9af4f5b77a432940eb8d123b68e06d2f", "a81b6bb6401e8595d5ed0fe82f5d5afb487a6100d26e359d1a07eeedff218baf", "91394780343a956a39e4a278ea193603520b44710cafdcc2560bb7d9774113df"],endpoint:''};
+var CFG={whats:'5512996729851',precosPac:{'Paciente':'R$ 30,00'},pagamentoPac:{'Paciente':'https://www.asaas.com/000/c/4zeikcwqakh5fv7m'},codigos:["fc6a7fdf0b7b037a07ce696dc8332b4c8d961a01b0dfa5c896613e109582f987", "a009f4dc80169dc4a38196849c1f38acf287713d31ae0cbd39aa593752e2ef6b", "d9c6917de6e7ccfe30fe5af9cf2d08ec6d74b27186db2bf85753938f3d10922e", "ad0bd090f1a3245f78a409f1b2632c2b846d54a93d2d3a0accb1f46b8ab2645e", "67d5ce4435c161b9a9e44cb5d1596bb3ccaad596bcf3816640b9cf9a273bd146", "b4ce0893dbe296eeff04b89e63326adc2bd62fd5544f876967e0312c604e5405", "0e07009a3652a20a7d259130389f472290eba37de9676bbeb7ec9a0272f38b06", "17e3bde65243b758a9cccd91febbcde5d61dc6ea5c3fc35c0e956a9608b08c9e", "a1d9d3109f5a40611829d83bae912c6e6316ee18394da677776d29b67eafd3b2", "538d5c546c1af79894478b7278af029815a7a086b2409727c7549f5389a0fec6", "2a29ea8d99510dcc4ed2de0f5dfaaea710c557f69b8cdc8761646eacdccd5836", "94fdf58da5f0c7a0ac6ff1737631cfa89c4d49a287da1c043e6c0ca21680bee2", "539fe488d2721419e66cb7199f8ed6654514c8f97efffcfc3fb1ac7443d90a19", "31feff85b53044ac2e4f13573e7db9447afb5dbfb5770cd6fc5cfe555820e65e", "176ba72983f74c9ab349b593330af86480ce80fe7ac1fa0d1cc094510b7c9c5a", "356b4e3760f8ebeb4ebaa9fd00390881d7453462436e2300c8434e77e6dc69e2", "7e1be65bf567284be0338afe7cec7d5bd090fa0f00623db7fd5e57e7ae9ab27d", "731695a3e241ad013cf9d48b2dc58a3d764d9a4e62de29024b10ead3d10426dd", "02eb2e744ed6293f68f56c18839165b8ddde39fa493278cdec3912e53769c1c3", "f3a83676ca2987d29a0890657390719f466dda20d79b505e3b079a55278f5a79", "ae419c9ea31eebd3598538812ab200df3e8d70666b48b7c4d5758e18f3c3ad73", "0deeffc60d1342474af501454ed7be5af9a8b0c0841e8da90c02e3da1cca62e1", "b94717e45ad3d2d6f26d89073caff744ca4af1bd537ea17307688b134518fb0d", "10f1df79ede75d6c2b9904df7d48ca06b9250a70b8e5a79438bf6ae29fab0aa2", "ebd202c0f93ed73dffadd40ed7e966ea9ed8d860f50a2facb7b955132253874b", "ae5aa3364b1e497d024f84b69f0cd59c0352a04e2f910ab36294d5431bb03ac2", "a3b4f8d96825e54305a9703da2c8079b8971a64409c7e7590867206a93406a6c", "58091ebb7efd9e0ea4813376844f3d6b44101ebcfbf71396408af64a5070669e", "b8e87abb692e4097d8f736a86c3def4c6bda62f8897a77d574705706aa22e015", "4aa305811d01aba72e2029d497e33356fe598fd66e6e9a47a1643c1373cc39f3", "b416d0e011cee3a50dfe07e056526b68a1d2bb0e9e02bbbe96f5fae33f56ede6", "ba30ad0263e2bb6c3e42ac1d9e9bfc37cbd3fa7548c9cf8899c58330fc0852aa", "becb2f0024f364eba49546f373b753f97ab48e9f799b7979ee6ad3e557fc835b", "8c330e0c4aaf5f04c68664825ba96cdfdb1a561591da439c4ebdf33cf9f2d4ee", "2b4241bc91416b2b6e7d5553ff575802bae4c5d4a480be3384a4c03e39e2fa3b", "c8f4e5ea861b6ac20a1503666924e25452d8994d0648e3a118cf4c9278671409", "0bebd8f922413dcdaefc354b7aa8b862e124be7ba22340366b8869173c3a9f85", "836e4f4c2b04b03a0a525949644b256b9af4f5b77a432940eb8d123b68e06d2f", "a81b6bb6401e8595d5ed0fe82f5d5afb487a6100d26e359d1a07eeedff218baf", "91394780343a956a39e4a278ea193603520b44710cafdcc2560bb7d9774113df"],endpoint:''};
 (function(){
 const $=id=>document.getElementById(id);
 const LSK='bw_registros_v1',PEN='bw_pendentes_v1',PID='bw_paciente',CON='bw_consent';
@@ -1727,7 +1608,7 @@ qEl.addEventListener('input',function(){cq=BWSEARCH.norm(qEl.value.trim());syncC
 document.querySelectorAll('#needs button').forEach(function(b){b.addEventListener('click',function(){var same=cq===BWSEARCH.norm(b.dataset.q);qEl.value=same?'':b.dataset.q;cq=BWSEARCH.norm(qEl.value);syncChips();renderCat()})});
 renderCat();
 function $(id){return document.getElementById(id)}
-document.querySelectorAll('[data-preco]').forEach(function(e){var v=CFG.precos[e.dataset.preco];e.textContent=v?v+' por mês':'Valor a definir'});
+document.querySelectorAll('[data-preco]').forEach(function(e){var v=CFG.precosPac[e.dataset.preco];e.textContent=v?v+' por mês':'Valor a definir'});
 /* Instalar como app */
 var dp=null,ib=$('installBtn'),ih=$('ihint'),ios=/iphone|ipad|ipod/i.test(navigator.userAgent),and=/android/i.test(navigator.userAgent);
 addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e});
@@ -1735,35 +1616,6 @@ if(ios)$('boxIos').classList.add('me');else if(and)$('boxAnd').classList.add('me
 ib.onclick=function(){
 if(dp){dp.prompt();dp=null;ih.textContent='Confirme a instalação na janela que abriu.';return}
 ih.textContent=ios?'No iPhone, use o botão de compartilhar do Safari e escolha "Adicionar à Tela de Início".':and?'No Android, abra o menu do Chrome e escolha "Instalar app".':'Abra esta página no celular e siga o passo a passo ao lado.'};
-/* Modo profissional / paciente */
-var mb=document.querySelectorAll('#mode button');
-function setMode(m){mb.forEach(function(x){x.setAttribute('aria-selected',x.dataset.m===m)});$('proFlow').hidden=m!=='pro';$('pacFlow').hidden=m!=='pac'}
-mb.forEach(function(b){b.onclick=function(){setMode(b.dataset.m)}});
-/* Máscaras e validações */
-function digits(s){return s.replace(/\D/g,'')}
-$('cpf').addEventListener('input',function(){var d=digits(this.value).slice(0,11);this.value=d.replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d{1,2})$/,'$1-$2')});
-$('cep').addEventListener('input',function(){var d=digits(this.value).slice(0,8);this.value=d.replace(/(\d{5})(\d)/,'$1-$2')});
-$('whats').addEventListener('input',function(){var d=digits(this.value).slice(0,11);this.value=d.length>2?'('+d.slice(0,2)+') '+d.slice(2,d.length>10?7:6)+(d.length>(d.length>10?7:6)?'-'+d.slice(d.length>10?7:6):''):d});
-function cpfOk(s){var d=digits(s);if(d.length!==11||/^(\d)\1+$/.test(d))return false;for(var t=9;t<11;t++){var sum=0;for(var i=0;i<t;i++)sum+=+d[i]*(t+1-i);var r=(sum*10)%11%10;if(r!==+d[t])return false}return true}
-$('cep').pattern='\\d{5}-\\d{3}';$('whats').pattern='\\(\\d{2}\\) \\d{4,5}-\\d{4}';$('cpf').pattern='\\d{3}\\.\\d{3}\\.\\d{3}-\\d{2}';
-/* Link automático */
-var slugEdited=false;
-function slugify(s){return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,30)}
-$('nomeExib').addEventListener('input',function(){if(!slugEdited)$('slug').value=slugify(this.value);prevSlug()});
-$('slug').addEventListener('input',function(){slugEdited=true;this.value=slugify(this.value);prevSlug()});
-function prevSlug(){$('slugPrev').textContent='O endereço da sua página terá o final /'+($('slug').value||'seu-nome')}
-/* Logo */
-$('logo').addEventListener('change',function(){var f=this.files[0],p=$('logoPrev');if(!f){p.style.display='none';return}
-if(f.size>2*1024*1024){$('err').textContent='O logo tem mais de 2 MB. Escolha um arquivo menor.';this.value='';p.style.display='none';return}
-var r=new FileReader();r.onload=function(){p.src=r.result;p.style.display='block'};r.readAsDataURL(f)});
-/* Kits */
-function plano(){return document.querySelector('input[name=plano]:checked').value}
-var kits=document.querySelectorAll('input[name=kit]');
-function kitRule(changed){if(plano()==='Clínica')return;var on=[].filter.call(kits,function(k){return k.checked});if(on.length>1){var keep=changed&&changed.checked?changed:on[0];kits.forEach(function(k){k.checked=k===keep})}}
-kits.forEach(function(k){k.addEventListener('change',function(){kitRule(k)})});
-document.querySelectorAll('input[name=plano]').forEach(function(r){r.addEventListener('change',function(){kitRule()})});
-document.querySelectorAll('[data-plano]').forEach(function(a){a.addEventListener('click',function(){setMode('pro');document.querySelector('input[name=plano][value="'+a.dataset.plano+'"]').checked=true;kitRule();go(1)})});
-document.querySelectorAll('[data-paciente]').forEach(function(a){a.addEventListener('click',function(){setMode('pac')})});
 /* Acesso por código */
 (function(){
 function sha(str){function R(n,x){return(x>>>n)|(x<<(32-n))}var K=[],i,j,m=[],w=[],H=[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19],p=2,n=0;
@@ -1788,7 +1640,6 @@ $('gGo').onclick=enter;$('gCod').addEventListener('keydown',function(e){if(e.key
 $('gOut').onclick=function(){set('');$('gCod').value='';var pc=$('pCod');if(pc){pc.value='';pc.dispatchEvent(new Event('input',{bubbles:true}));pc.dispatchEvent(new Event('change',{bubbles:true}))}show(null)};
 var c0=get();show(c0&&valid(c0)?c0:null);
 })();
-document.querySelectorAll('[data-pro]').forEach(function(a){a.addEventListener('click',function(){setMode('pro')})});
 (function(){var q=function(n){return document.querySelector('input[name='+n+']:checked').value},ps=['pp1','pp2','pp3'],sl2=document.querySelectorAll('#pSteps li');
 function pg(n){ps.forEach(function(id,i){$(id).hidden=i!==n-1});sl2.forEach(function(li,i){li.className=i+1===n?'on':(i+1<n?'done':'')});$('pSteps').scrollIntoView({block:'start',behavior:'smooth'})}
 document.querySelectorAll('[data-pp]').forEach(function(e){var v=CFG.precosPac[e.dataset.pp];e.textContent=v?v+' por mês':'Valor a definir';e.style.color='#fff';e.style.fontWeight='600';e.style.marginTop='4px'});
@@ -1803,24 +1654,6 @@ $('pSum').textContent=t;
 var link=CFG.pagamentoPac[pl];$('pPay').hidden=!link;if(link)$('pPay').href=link;
 $('pWa').href='https://wa.me/'+CFG.whats+'?text='+encodeURIComponent('Olá! Quero aderir ao Treinos da Mente.\n'+t);pg(3)};
 })();
-/* Passos */
-var cur=1,pn=document.querySelectorAll('.step'),sl=document.querySelectorAll('#steps li'),err=$('err'),txt='';
-function go(n){cur=n;pn.forEach(function(p){p.hidden=+p.dataset.s!==n});sl.forEach(function(li,i){li.className=i+1===n?'on':(i+1<n?'done':'')});$('back').hidden=n===1;$('next').hidden=n===5;err.textContent='';if(n===5)summary()}
-function valid(n){var p=document.querySelector('.step[data-s="'+n+'"]'),els=p.querySelectorAll('input,select,textarea');
-for(var i=0;i<els.length;i++){var e=els[i];if(e.type!=='file'&&!e.checkValidity()){err.textContent=e.dataset.msg||e.validationMessage||'Confira os campos.';e.focus();return false}}
-if(n===1&&!document.querySelectorAll('input[name=kit]:checked').length){err.textContent='Escolha ao menos um kit.';return false}
-if(n===3&&!cpfOk($('cpf').value)){err.textContent='CPF inválido. Confira os números.';$('cpf').focus();return false}
-return true}
-$('next').onclick=function(){if(valid(cur))go(cur+1)};
-$('back').onclick=function(){go(cur-1)};
-function summary(){
-var k=[].filter.call(kits,function(x){return x.checked}).map(function(x){return x.value}).join(', '),pl=plano(),lg=$('logo').files[0];
-txt='Pedido de contratação · BrainWorks Treinos da Mente\n\nPlano: '+pl+' (mensal)\nKits: '+k+'\n\nPÁGINA\nNome: '+$('nomeExib').value.trim()+'\nRegistro: '+($('registro').value.trim()||'não informado')+'\nLink: /'+$('slug').value+'\nWhatsApp: '+$('whats').value+'\nE-mail: '+$('email').value.trim()+'\nSite ou Instagram: '+($('site').value.trim()||'não informado')+'\nCor principal: '+$('cor').value+'\nLogo: '+(lg?'vou enviar o arquivo "'+lg.name+'" em anexo':'usar minhas iniciais')+'\n\nNOTA FISCAL\nNome: '+$('nomeNf').value.trim()+'\nCPF: '+$('cpf').value+'\nEndereço: '+$('end').value.trim()+'\nCEP: '+$('cep').value+'\n\nLi e aceitei o contrato de licença e autorizo o uso dos dados para criar a página e emitir a nota fiscal.';
-$('sum').textContent=txt;
-$('waPro').href='https://wa.me/'+CFG.whats+'?text='+encodeURIComponent(txt);
-var pl2=CFG.pagamento[pl];$('payBtn').hidden=!pl2;$('payNote').hidden=!!pl2;if(pl2)$('payBtn').href=pl2}
-$('cpPro').onclick=function(){var b=this;try{navigator.clipboard.writeText(txt).then(function(){b.textContent='Copiado'},function(){b.textContent='Selecione e copie acima'})}catch(e){b.textContent='Selecione e copie acima'}};
-go(1);
 /* Paciente */
 var f=$('cform'),pv=$('prev'),ac=$('acts'),wa=$('wa'),cp=$('cp'),t2='';
 f.addEventListener('submit',function(e){e.preventDefault();

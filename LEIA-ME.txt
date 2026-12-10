@@ -14,8 +14,8 @@ OPÇÃO B: pasta dentro do site atual, ex.: seudominio.com.br/treinos
 
 CONFIGURAR PREÇOS E PAGAMENTO
 No index.html, procure a linha que começa com "var CFG=" e preencha:
- precos: ex. 'Pró':'R$ 99'
- pagamento: o link de assinatura de cada plano gerado na plataforma de cobrança.
+ precosPac: o valor do plano do paciente, ex. 'Paciente':'R$ 30,00'
+ pagamentoPac: o link de assinatura do plano do paciente gerado na plataforma de cobrança.
 Para a página abrir como app, o endereço precisa estar em HTTPS.
 
 REGISTRO DE TREINOS E PROGRESSO
@@ -47,3 +47,5 @@ CORRECAO DE AUDIO: os bipes com lado (Teste dos fones, EBA e outros) passaram a 
 
 
 RETIRADO POR PRECISAR DE SERVIDOR: envio semanal, sessoes online com codigo por paciente, programas guiados de 21 a 30 dias, protocolos de 8 sessoes, kit da sessao protegido por senha e sincronizacao com planilha Google (apps-script.gs removido). Podem voltar quando houver servidor.
+
+SITE SO PARA PACIENTES (10/12/2026): retirada a parte de profissionais: botao "Sou profissional", os planos Essencial, Pro e Clinica e seus links de pagamento, o cadastro de profissional (pagina propria, nota fiscal, contrato de licenca) e os textos de marca propria. A secao Planos mostra so o plano do paciente. O "Painel do profissional" continua, para a clinica ler os relatorios protegidos enviados pelos pacientes.
