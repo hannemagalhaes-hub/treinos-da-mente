@@ -157,6 +157,7 @@ body:not(.logado) .so-pac{display:none!important}
 .cats{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 6px}
 .cats button{border:2px solid #fff3;background:#12143a;color:#fff;border-radius:999px;padding:8px 14px;font:600 14px var(--fb);cursor:pointer}
 .cats button:hover{border-color:#9fe3d3}
+.cats-sel{display:none;width:100%;font:600 16px var(--fb);padding:11px 14px;border-radius:12px;border:2px solid #fff3;background:#12143a;color:#fff}
 .tocats{position:fixed;right:18px;bottom:18px;z-index:20;border:0;border-radius:999px;padding:12px 18px;background:var(--signal);color:#fff;font:600 15px var(--fb);cursor:pointer;box-shadow:0 6px 18px #0005}
 details.fold{margin:14px 0;border:1px solid #ffffff22;border-radius:14px;padding:4px 14px 12px}
 details.fold summary{cursor:pointer;font:700 16px var(--fb);letter-spacing:.06em;text-transform:uppercase;color:#cfeee6;padding:10px 0}
@@ -572,6 +573,7 @@ footer .wrap{display:grid;gap:8px}
 .cats::-webkit-scrollbar,#tabs::-webkit-scrollbar,#ages::-webkit-scrollbar,#needs::-webkit-scrollbar{display:none}
 .cats>*,#tabs>*,#ages>*,#needs>*{flex:none;white-space:nowrap}
 #ages{width:100%}
+.cats{display:none}.cats-sel{display:block}
 .ax{font-size:20px}.lb{font-size:22px}
 .chartbox svg{overflow:visible}
 .foot-in img{width:44px;height:44px}
@@ -1384,8 +1386,12 @@ go();return()=>{tm.forEach(clearTimeout);st.style.height=''}};
 function card(x){const n=typeof PLAY==='object'?Object.keys(PLAY).find(k=>PLAY[k]===x.id):undefined,e=n!=null?EX[n]:null;
 return exCard(x.t,e?e[2]:x.d,e?PUR[n]:x.w,e?AREAS[e[0]]:'',e?e[3]:'',e?e[4]:'',x.guided?'Praticar agora':'Treinar agora',()=>setup(x))}
 function menu(){const m=$('menu');m.textContent='';const hq=($('hSearch')||{}).value||'';let shown=0;
-const nav=document.createElement('nav');nav.className='cats';nav.id='cats';nav.setAttribute('aria-label','Categorias de treino');m.appendChild(nav);
-const chip=(t,el)=>{const b=document.createElement('button');b.type='button';b.textContent=t.replace(' · práticas guiadas',' (guiadas)');b.onclick=()=>{if(el.tagName==='DETAILS')el.open=true;el.scrollIntoView({behavior:'smooth',block:'start'})};nav.appendChild(b)};const ms=s=>{if(!hq)return s.m||[];return(s.m||[]).map(x=>({x:x,k:BWSEARCH.score(hq,x.t+' '+x.d+' '+(x.w||'')+' '+s.t,x.t)})).filter(o=>o.k>0).sort((a,b)=>b.k-a.k).map(o=>o.x)};
+const box=document.createElement('div');box.id='cats';m.appendChild(box);
+const nav=document.createElement('nav');nav.className='cats';nav.setAttribute('aria-label','Categorias de treino');
+const sel=document.createElement('select');sel.className='cats-sel';sel.setAttribute('aria-label','Ir para a categoria');sel.add(new Option('Ir para a categoria…',''));box.append(nav,sel);
+const go=el=>{if(el.tagName==='DETAILS')el.open=true;el.scrollIntoView({behavior:'smooth',block:'start'})},secs=[];
+sel.onchange=()=>{const el=secs[sel.value];sel.value='';if(el)go(el)};
+const chip=(t,el)=>{const lb=t.replace(' · práticas guiadas',' (guiadas)'),b=document.createElement('button');b.type='button';b.textContent=lb;b.onclick=()=>go(el);nav.appendChild(b);sel.add(new Option(lb,secs.push(el)-1))};const ms=s=>{if(!hq)return s.m||[];return(s.m||[]).map(x=>({x:x,k:BWSEARCH.score(hq,x.t+' '+x.d+' '+(x.w||'')+' '+s.t,x.t)})).filter(o=>o.k>0).sort((a,b)=>b.k-a.k).map(o=>o.x)};
 SEC.forEach(s=>{if(hq&&(s.soon||!ms(s).length))return;shown+=ms(s).length;if(s.fold){const dt=document.createElement('details');dt.className='fold';if(hq)dt.open=true;const sm=document.createElement('summary');sm.textContent=s.t;dt.appendChild(sm);chip(s.t,dt);const g=document.createElement('ul');g.className='ex';ms(s).forEach(x=>{x.area=s.t;g.appendChild(card(x))});dt.appendChild(g);m.appendChild(dt);return}const h=document.createElement('h3');h.textContent=s.t;m.appendChild(h);chip(s.t,h);
 if(s.soon){const p=document.createElement('p');p.className='soon';p.textContent='Em breve.';m.appendChild(p);return}
 const g=document.createElement('ul');g.className='ex';
