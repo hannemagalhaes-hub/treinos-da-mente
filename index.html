@@ -157,6 +157,7 @@ body:not(.logado) .so-pac{display:none!important}
 .cats{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 6px}
 .cats button{border:2px solid #fff3;background:#12143a;color:#fff;border-radius:999px;padding:8px 14px;font:600 14px var(--fb);cursor:pointer}
 .cats button:hover{border-color:#9fe3d3}
+.csel{display:none;width:100%;font:600 16px var(--fb);padding:11px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);margin:0 0 10px}
 .cats-sel{display:none;width:100%;font:600 16px var(--fb);padding:11px 14px;border-radius:12px;border:2px solid #fff3;background:#12143a;color:#fff}
 .tocats{position:fixed;right:18px;bottom:18px;z-index:20;border:0;border-radius:999px;padding:12px 18px;background:var(--signal);color:#fff;font:600 15px var(--fb);cursor:pointer;box-shadow:0 6px 18px #0005}
 details.fold{margin:14px 0;border:1px solid #ffffff22;border-radius:14px;padding:4px 14px 12px}
@@ -300,7 +301,7 @@ details.fold summary{cursor:pointer;font:700 16px var(--fb);letter-spacing:.06em
 </style>
 <section class="sec" id="treinos" data-pg="treinos"><div class="wrap">
 <h2>Catálogo de treinos</h2>
-<p class="sub">Nove áreas. Cada exercício mostra para que serve e o tempo estimado. Filtre por área, faixa etária ou palavra. Para treinar, entre com o código que você recebeu da clínica.</p>
+<p class="sub">Dez áreas. Cada exercício mostra para que serve e o tempo estimado. Filtre por área, faixa etária ou palavra. Para treinar, entre com o código que você recebeu da clínica.</p>
 <div class="tabs" role="tablist" id="tabs">
 <button role="tab" aria-selected="false" data-a="-1">Todas</button>
 <button role="tab" aria-selected="true" data-a="0">Funções executivas</button>
@@ -574,6 +575,8 @@ footer .wrap{display:grid;gap:8px}
 .cats>*,#tabs>*,#ages>*,#needs>*{flex:none;white-space:nowrap}
 #ages{width:100%}
 .cats{display:none}.cats-sel{display:block}
+#tabs,#ages,#needs{display:none}.csel{display:block}
+#tabs+.csel{margin-top:22px}
 .ax{font-size:20px}.lb{font-size:22px}
 .chartbox svg{overflow:visible}
 .foot-in img{width:44px;height:44px}
@@ -1675,12 +1678,23 @@ if(cq)out.sort(function(a,b){return sc[EX.indexOf(b)]-sc[EX.indexOf(a)]});
 lst.textContent='';
 out.forEach(function(x){var n=EX.indexOf(x),pid=PLAY[n];lst.appendChild(exCard(x[1],x[2],PUR[n],cq?AN[x[0]]:'',x[3],x[4],pid?(/^gp\d+$/.test(pid)?'Praticar agora':'Treinar agora'):'',function(){window.BWRUN.open(pid)}))});
 cnt.textContent=out.length+' de '+EX.length+' exercícios'+(cq?' · buscando em todas as áreas':'');
-if(!out.length){var e=document.createElement('li');e.style.display='block';e.textContent='Nenhum exercício encontrado. Tente outra palavra, como ansiedade, sono ou foco, ou mude a faixa etária.';lst.appendChild(e)}}
+if(!out.length){var e=document.createElement('li');e.style.display='block';e.textContent='Nenhum exercício encontrado. Tente outra palavra, como ansiedade, sono ou foco, ou mude a faixa etária.';lst.appendChild(e)}syncSel()}
 tabsEl.forEach(function(b){b.addEventListener('click',function(){ca=+b.dataset.a;tabsEl.forEach(function(x){x.setAttribute('aria-selected',x===b)});renderCat()})});
 ageEl.forEach(function(b){b.addEventListener('click',function(){cg=b.dataset.g;ageEl.forEach(function(x){x.setAttribute('aria-pressed',x===b)});renderCat()})});
 function syncChips(){document.querySelectorAll('#needs button').forEach(function(b){b.setAttribute('aria-pressed',!!cq&&BWSEARCH.norm(b.dataset.q)===cq)})}
 qEl.addEventListener('input',function(){cq=BWSEARCH.norm(qEl.value.trim());syncChips();renderCat()});
 document.querySelectorAll('#needs button').forEach(function(b){b.addEventListener('click',function(){var same=cq===BWSEARCH.norm(b.dataset.q);qEl.value=same?'':b.dataset.q;cq=BWSEARCH.norm(qEl.value);syncChips();renderCat()})});
+/* No celular, os filtros longos viram listas suspensas que acionam os mesmos botoes */
+var SELS=[];
+function mkSel(box,label,first,on){var sel=document.createElement('select');sel.className='csel';sel.setAttribute('aria-label',label);
+var bs=[].slice.call(box.querySelectorAll('button'));if(first)sel.add(new Option(first,''));
+bs.forEach(function(b,i){sel.add(new Option(b.textContent,i))});
+sel.onchange=function(){var b=bs[sel.value];if(b){if(b.getAttribute(on)!=='true')b.click()}else{var p=bs.filter(function(x){return x.getAttribute(on)==='true'})[0];if(p)p.click()}};
+box.after(sel);SELS.push(function(){var i=bs.findIndex(function(x){return x.getAttribute(on)==='true'});sel.value=i<0?'':i})}
+function syncSel(){SELS.forEach(function(f){f()})}
+mkSel(document.getElementById('tabs'),'Área','','aria-selected');
+mkSel(document.getElementById('ages'),'Faixa etária','','aria-pressed');
+mkSel(document.getElementById('needs'),'Preciso de ajuda com','Preciso de ajuda com…','aria-pressed');
 renderCat();
 function $(id){return document.getElementById(id)}
 document.querySelectorAll('[data-preco]').forEach(function(e){var v=CFG.precosPac[e.dataset.preco];e.textContent=v?v+' por mês':'Valor a definir'});

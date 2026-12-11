@@ -103,3 +103,5 @@ pequenas: o logo mostra so "BrainWorks"; as categorias de Treinar e os filtros d
 Catalogo viram uma fileira que desliza com o dedo; ha menos margem dentro dos treinos;
 os numeros dos graficos ficaram legiveis. Corrigidos tambem o campo do codigo na tela
 Entrar e o alinhamento das opcoes na adesao.
+No celular, os filtros do Catalogo (area, faixa etaria e "Preciso de ajuda com")
+tambem viram listas suspensas; no computador continuam os botoes.
