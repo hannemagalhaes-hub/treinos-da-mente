@@ -28,7 +28,8 @@ a{color:inherit}p{margin:0}
 <style>
 .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
 .nav{position:sticky;top:0;z-index:20;background:rgba(241,242,248,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:58px}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:8px;height:58px}
+.logo{min-width:0}
 .logo{font:800 19px var(--fd);text-decoration:none;letter-spacing:-.01em;white-space:nowrap}
 .logo b{color:var(--signal)}
 .logo{display:inline-flex;align-items:center;gap:10px}
@@ -57,7 +58,7 @@ body:not(.logado) .so-pac{display:none!important}
 @media(max-width:460px){.navr .nq{display:none}.logo span{font-size:15px}.logo .mk{width:30px;height:30px}.navr .btn.sm{padding:7px 12px;font-size:13px}}
 </style>
 <header class="nav"><div class="wrap">
-<a class="logo" href="#topo"><img class="mk" src="logo.png" alt="BrainWorks Psicologia e Neuromodulação" width="38" height="38"><span>Brain<b>Works</b> · BrainBooster</span></a>
+<a class="logo" href="#topo"><img class="mk" src="logo.png" alt="BrainWorks Psicologia e Neuromodulação" width="38" height="38"><span>Brain<b>Works</b><span class="lg2"> · BrainBooster</span></span></a>
 <ul id="navList"><li class="mob so-pub"><a href="#topo">Início</a></li><li class="so-pac"><a href="#demo">Treinar</a></li><li class="so-pac"><a href="#progresso">Progresso</a></li><li class="so-pub"><a href="#treinos">Catálogo</a></li><li class="so-pub"><a href="#como">Como funciona</a></li><li class="so-pub"><a href="#planos">Planos</a></li><li class="so-pub"><a href="#app">App</a></li><li class="so-pub"><a href="#duvidas">Dúvidas</a></li></ul>
 <div class="navr"><a class="btn sm alt so-pub" href="#entrar">Entrar</a><a class="btn sm sig so-pub nq" href="#contato" data-paciente="1">Quero começar</a><button class="btn sm alt so-pac" id="gOut" type="button">Sair</button><button class="mbtn" id="navBtn" type="button" aria-expanded="false" aria-controls="navList">Menu</button></div>
 </div></header>
@@ -97,7 +98,7 @@ body:not(.logado) .so-pac{display:none!important}
 .demo .sub{color:#c9cdf2}
 .demo .btn.alt{color:#fff;border-color:#fff}
 .hub{margin-top:26px;background:#262a63;border-radius:24px;padding:22px;display:grid;gap:18px;min-width:0}
-.hub input{font:400 16px var(--fb);padding:10px 12px;border-radius:12px;border:2px solid #fff3;background:#12143a;color:#fff;width:100%}
+.hub input,.gate input{font:400 16px var(--fb);padding:10px 12px;border-radius:12px;border:2px solid #fff3;background:#12143a;color:#fff;width:100%}
 .hub label,.lbl{display:grid;gap:4px;font:600 12px var(--fb);letter-spacing:.08em;text-transform:uppercase;color:#c9cdf2}
 .hub-top{display:grid;grid-template-columns:1.4fr .6fr 1fr 1fr auto;gap:12px;align-items:end}
 .stat{background:#12143a;border-radius:14px;padding:9px 14px;text-align:center}
@@ -201,7 +202,7 @@ details.fold summary{cursor:pointer;font:700 16px var(--fb);letter-spacing:.06em
 </div>
 
 <div class="pnl" id="run" hidden>
-<div class="row2"><b id="rTitle" style="font:700 20px var(--fd)"></b><span id="rTime" class="stat" style="font:800 22px var(--fd);padding:6px 14px">00:00</span><button class="btn alt sm" id="rStop" type="button">Parar</button></div>
+<div class="row2"><b id="rTitle" style="font:700 20px var(--fd)"></b><span class="rgo"><span id="rTime" class="stat" style="font:800 22px var(--fd);padding:6px 14px">00:00</span><button class="btn alt sm" id="rStop" type="button">Parar</button></span></div>
 <div class="bar"><i id="rBar"></i></div>
 <p class="hint" id="rHint"></p>
 <div class="stage" id="stage"></div>
@@ -264,7 +265,7 @@ details.fold summary{cursor:pointer;font:700 16px var(--fb);letter-spacing:.06em
 .tabs button{border:2px solid var(--ink);background:transparent;color:var(--ink);border-radius:999px;padding:9px 16px;font:600 14px var(--fb);cursor:pointer}
 .tabs button[aria-selected=true]{background:var(--ink);color:#fff}
 .cat-tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:0 0 10px}
-.cat-tools input{width:340px;max-width:100%;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:999px;padding:9px 16px;font:400 15px var(--fb)}
+.cat-tools input{width:100%;max-width:340px;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:999px;padding:9px 16px;font:400 15px var(--fb)}
 .seg{display:flex;gap:6px;flex-wrap:wrap}
 .seg button{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 14px;font:600 13px var(--fb);cursor:pointer}
 .seg button[aria-pressed=true]{border-color:var(--ink);background:var(--mint)}
@@ -455,7 +456,9 @@ legend{font:700 19px var(--fd);margin-bottom:8px;padding:0}
 .opt{display:flex;gap:12px;align-items:flex-start;border:2px solid #fff3;border-radius:14px;padding:12px 14px;cursor:pointer;font-weight:400!important}
 .opt:has(input:checked){border-color:var(--signal);background:#12143a}
 .opt b{display:block;font:700 17px var(--fd)}
-.opt small{color:#c9cdf2;font-size:14px;font-weight:400}
+.contact .opt{display:flex}
+.opt small{display:block;color:#c9cdf2;font-size:14px;font-weight:400}
+.opt small.pprice{margin-top:4px}
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .nav2{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
 .err{color:#ffb3ad;min-height:22px;font-size:15px}
@@ -548,6 +551,32 @@ footer .wrap{display:grid;gap:8px}
 <div>Esta ferramenta não substitui avaliação, diagnóstico nem psicoterapia. Em crise, procure atendimento presencial ou o CVV (188).</div>
 </div></div></div></footer>
 
+<style>
+/* Celular: nada mais largo que a tela, menos margem dentro de margem, filtros em fileira deslizavel */
+#last:empty{display:none}
+#menu,.hub>*{min-width:0}
+.rgo{display:flex;gap:8px;align-items:center;margin-left:auto}
+#run .row2{flex-wrap:nowrap}
+#rTitle{min-width:0}
+.foot-in{align-items:flex-start}
+@media(max-width:420px){.lg2{display:none}}
+@media(max-width:600px){
+.wrap{padding:0 16px}
+.sec{padding:44px 0}
+.hero{padding-top:32px}
+.hub{padding:12px;border-radius:18px}
+.pnl{padding:14px}
+.stage{padding:8px}
+.cat-tools input{max-width:none}
+.cats,#tabs,#ages,#needs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:2px}
+.cats::-webkit-scrollbar,#tabs::-webkit-scrollbar,#ages::-webkit-scrollbar,#needs::-webkit-scrollbar{display:none}
+.cats>*,#tabs>*,#ages>*,#needs>*{flex:none;white-space:nowrap}
+#ages{width:100%}
+.ax{font-size:20px}.lb{font-size:22px}
+.chartbox svg{overflow:visible}
+.foot-in img{width:44px;height:44px}
+}
+</style>
 <script>
 (function(){
 var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -1362,7 +1391,6 @@ if(s.soon){const p=document.createElement('p');p.className='soon';p.textContent=
 const g=document.createElement('ul');g.className='ex';
 ms(s).forEach(x=>{x.area=s.t;g.appendChild(card(x))});m.appendChild(g)});
 if(hq&&!shown){const e=document.createElement('p');e.className='hint';e.textContent='Nenhum treino encontrado. Tente outra palavra, como ansiedade, sono ou foco.';m.appendChild(e)}
-const l=document.createElement('p');l.className='hint';l.id='last';l.style.marginTop='14px';l.setAttribute('aria-live','polite');m.appendChild(l);
 const f=document.createElement('button');f.type='button';f.id='fin';f.className='btn sig';f.textContent='Finalizar sessão';f.style.marginTop='10px';f.hidden=!S.log.length;f.onclick=done;m.appendChild(f)}
 function fab(){const c=$('cats');$('toCats').hidden=!(c&&c.offsetParent&&c.getBoundingClientRect().bottom<0)}
 addEventListener('scroll',fab,{passive:true});addEventListener('hashchange',fab);

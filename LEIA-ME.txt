@@ -95,3 +95,11 @@ Na tela Treinar, uma fileira de botoes no alto leva direto a cada categoria (as 
 praticas guiadas abrem sozinhas). Ao rolar a lista, aparece no canto inferior direito o
 botao "Categorias", que volta para essa fileira. Com a busca, so aparecem as
 categorias que tem resultado.
+
+AJUSTES PARA CELULAR (11/12/2026)
+---------------------------------
+Nenhuma pagina rola mais para o lado (testado em 320, 360 e 412 px). Em telas
+pequenas: o logo mostra so "BrainWorks"; as categorias de Treinar e os filtros do
+Catalogo viram uma fileira que desliza com o dedo; ha menos margem dentro dos treinos;
+os numeros dos graficos ficaram legiveis. Corrigidos tambem o campo do codigo na tela
+Entrar e o alinhamento das opcoes na adesao.
