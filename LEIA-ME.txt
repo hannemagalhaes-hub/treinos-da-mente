@@ -91,3 +91,7 @@ O site agora tem duas partes:
 "Sair" apaga o codigo do aparelho e volta ao Inicio; o historico de treinos continua
 salvo. Quem tenta abrir #demo ou #progresso sem codigo vai para a tela Entrar; quem ja
 entrou e abre outra pagina vai para Treinar. O painel da clinica (#painel) nao mudou.
+Na tela Treinar, uma fileira de botoes no alto leva direto a cada categoria (as de
+praticas guiadas abrem sozinhas). Ao rolar a lista, aparece no canto inferior direito o
+botao "Categorias", que volta para essa fileira. Com a busca, so aparecem as
+categorias que tem resultado.

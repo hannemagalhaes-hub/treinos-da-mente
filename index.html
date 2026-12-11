@@ -153,6 +153,10 @@ body:not(.logado) .so-pac{display:none!important}
 .gate-row{display:flex;gap:10px;flex-wrap:wrap}
 .gate-row input{flex:1;min-width:180px;font:600 18px var(--fb);letter-spacing:.08em;text-transform:uppercase}
 .gate-ok{display:flex;gap:12px;align-items:center;margin:14px 0 0;color:#cfeee6;font-weight:600}
+.cats{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 6px}
+.cats button{border:2px solid #fff3;background:#12143a;color:#fff;border-radius:999px;padding:8px 14px;font:600 14px var(--fb);cursor:pointer}
+.cats button:hover{border-color:#9fe3d3}
+.tocats{position:fixed;right:18px;bottom:18px;z-index:20;border:0;border-radius:999px;padding:12px 18px;background:var(--signal);color:#fff;font:600 15px var(--fb);cursor:pointer;box-shadow:0 6px 18px #0005}
 details.fold{margin:14px 0;border:1px solid #ffffff22;border-radius:14px;padding:4px 14px 12px}
 details.fold summary{cursor:pointer;font:700 16px var(--fb);letter-spacing:.06em;text-transform:uppercase;color:#cfeee6;padding:10px 0}
 #exlist .guided{font-size:13px;color:var(--ink2);margin-top:8px;display:block}
@@ -173,6 +177,7 @@ details.fold summary{cursor:pointer;font:700 16px var(--fb);letter-spacing:.06em
 <section class="sec demo" id="demo" data-pg="demo"><div class="wrap">
 <h2>Sessão de treino</h2>
 <p class="sub">Escolha um módulo, a duração e a dificuldade. Cada treino concluído fica registrado neste aparelho e aparece em "Meu progresso". Para mostrar ao seu profissional, use "Copiar protegido" ou "Baixar protegido" em "Meu progresso".</p>
+<button class="tocats" id="toCats" type="button" hidden>↑ Categorias</button>
 <div class="hub" id="hubBox" hidden>
 <div class="hub-top" hidden>
 <label for="sPac">Paciente<input id="sPac" placeholder="Código ou nome"></label>
@@ -780,7 +785,7 @@ function audio(){try{if(!AC)AC=new (window.AudioContext||window.webkitAudioConte
 function beep(f,d,pan){if(!sound||!AC)return;try{const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;g.gain.value=.12;o.connect(g);if(pan){const m=AC.createChannelMerger(2);g.connect(m,0,pan<0?0:1);m.connect(AC.destination)}else g.connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}}
 const S={log:[],total:0,run:null};
 const fmt=s=>{s=Math.round(s);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
-const view=id=>{['menu','setup','run','done'].forEach(k=>$(k).hidden=k!==id);try{const t=$(id);const y=t.getBoundingClientRect().top+scrollY-84;if(id!=='menu'||scrollY>y)scrollTo({top:Math.max(0,y),behavior:'smooth'})}catch(e){}};
+const view=id=>{['menu','setup','run','done'].forEach(k=>$(k).hidden=k!==id);$('toCats').hidden=true;try{const t=$(id);const y=t.getBoundingClientRect().top+scrollY-84;if(id!=='menu'||scrollY>y)scrollTo({top:Math.max(0,y),behavior:'smooth'})}catch(e){}};
 const rnd=n=>Math.random()*n|0;
 
 /* módulos */
@@ -1349,14 +1354,19 @@ go();return()=>{tm.forEach(clearTimeout);st.style.height=''}};
 /* interface */
 function card(x){const n=typeof PLAY==='object'?Object.keys(PLAY).find(k=>PLAY[k]===x.id):undefined,e=n!=null?EX[n]:null;
 return exCard(x.t,e?e[2]:x.d,e?PUR[n]:x.w,e?AREAS[e[0]]:'',e?e[3]:'',e?e[4]:'',x.guided?'Praticar agora':'Treinar agora',()=>setup(x))}
-function menu(){const m=$('menu');m.textContent='';const hq=($('hSearch')||{}).value||'';let shown=0;const ms=s=>{if(!hq)return s.m||[];return(s.m||[]).map(x=>({x:x,k:BWSEARCH.score(hq,x.t+' '+x.d+' '+(x.w||'')+' '+s.t,x.t)})).filter(o=>o.k>0).sort((a,b)=>b.k-a.k).map(o=>o.x)};
-SEC.forEach(s=>{if(hq&&(s.soon||!ms(s).length))return;shown+=ms(s).length;if(s.fold){const dt=document.createElement('details');dt.className='fold';if(hq)dt.open=true;const sm=document.createElement('summary');sm.textContent=s.t;dt.appendChild(sm);const g=document.createElement('ul');g.className='ex';ms(s).forEach(x=>{x.area=s.t;g.appendChild(card(x))});dt.appendChild(g);m.appendChild(dt);return}const h=document.createElement('h3');h.textContent=s.t;m.appendChild(h);
+function menu(){const m=$('menu');m.textContent='';const hq=($('hSearch')||{}).value||'';let shown=0;
+const nav=document.createElement('nav');nav.className='cats';nav.id='cats';nav.setAttribute('aria-label','Categorias de treino');m.appendChild(nav);
+const chip=(t,el)=>{const b=document.createElement('button');b.type='button';b.textContent=t.replace(' · práticas guiadas',' (guiadas)');b.onclick=()=>{if(el.tagName==='DETAILS')el.open=true;el.scrollIntoView({behavior:'smooth',block:'start'})};nav.appendChild(b)};const ms=s=>{if(!hq)return s.m||[];return(s.m||[]).map(x=>({x:x,k:BWSEARCH.score(hq,x.t+' '+x.d+' '+(x.w||'')+' '+s.t,x.t)})).filter(o=>o.k>0).sort((a,b)=>b.k-a.k).map(o=>o.x)};
+SEC.forEach(s=>{if(hq&&(s.soon||!ms(s).length))return;shown+=ms(s).length;if(s.fold){const dt=document.createElement('details');dt.className='fold';if(hq)dt.open=true;const sm=document.createElement('summary');sm.textContent=s.t;dt.appendChild(sm);chip(s.t,dt);const g=document.createElement('ul');g.className='ex';ms(s).forEach(x=>{x.area=s.t;g.appendChild(card(x))});dt.appendChild(g);m.appendChild(dt);return}const h=document.createElement('h3');h.textContent=s.t;m.appendChild(h);chip(s.t,h);
 if(s.soon){const p=document.createElement('p');p.className='soon';p.textContent='Em breve.';m.appendChild(p);return}
 const g=document.createElement('ul');g.className='ex';
 ms(s).forEach(x=>{x.area=s.t;g.appendChild(card(x))});m.appendChild(g)});
 if(hq&&!shown){const e=document.createElement('p');e.className='hint';e.textContent='Nenhum treino encontrado. Tente outra palavra, como ansiedade, sono ou foco.';m.appendChild(e)}
 const l=document.createElement('p');l.className='hint';l.id='last';l.style.marginTop='14px';l.setAttribute('aria-live','polite');m.appendChild(l);
 const f=document.createElement('button');f.type='button';f.id='fin';f.className='btn sig';f.textContent='Finalizar sessão';f.style.marginTop='10px';f.hidden=!S.log.length;f.onclick=done;m.appendChild(f)}
+function fab(){const c=$('cats');$('toCats').hidden=!(c&&c.offsetParent&&c.getBoundingClientRect().bottom<0)}
+addEventListener('scroll',fab,{passive:true});addEventListener('hashchange',fab);
+$('toCats').onclick=()=>$('cats').scrollIntoView({behavior:'smooth',block:'center'});
 let sel=null,dur=3,dif=1;
 function seg(id,opts,def,cb){const c=$(id);c.textContent='';opts.forEach(o=>{const b=document.createElement('button');b.type='button';b.textContent=o[1];b.setAttribute('aria-pressed',o[0]===def);b.onclick=()=>{[...c.children].forEach(x=>x.setAttribute('aria-pressed',x===b));cb(o[0])};c.appendChild(b)})}
 function setup(x){sel=x;dur=3;dif=1;if(x.quick){dur=1;start();return}if(x.guided){dur=30;start();return}$('suTitle').textContent=x.t;$('suDesc').textContent=x.d;$('suWhy').textContent=x.w;
