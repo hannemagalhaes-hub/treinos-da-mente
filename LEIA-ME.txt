@@ -78,3 +78,16 @@ A pagina inicial mostra a apresentacao e "Por que usar". "Quero treinar" abre #c
 O painel da clinica, para abrir os relatorios protegidos dos pacientes, nao aparece
 no menu nem no site: abra pelo endereco do site seguido de #painel.
 Continua sendo um arquivo so (index.html), o que mantem o app funcionando no celular.
+
+AREA DO PACIENTE (11/12/2026)
+-----------------------------
+O site agora tem duas partes:
+- Parte publica (sem codigo): Inicio, Catalogo, Como funciona, Planos, App e Duvidas.
+  No cabecalho e na pagina inicial ha dois caminhos: "Quero comecar" (ainda nao tenho
+  codigo: escolher o plano) e "Entrar" (ja tenho codigo).
+- Area do paciente (depois de digitar um codigo valido em #entrar): so Treinar e
+  Progresso, com o botao "Sair" no cabecalho. Cada treino mostra as mesmas informacoes
+  do catalogo (descricao, para que serve, area, faixa etaria e minutos).
+"Sair" apaga o codigo do aparelho e volta ao Inicio; o historico de treinos continua
+salvo. Quem tenta abrir #demo ou #progresso sem codigo vai para a tela Entrar; quem ja
+entrou e abre outra pagina vai para Treinar. O painel da clinica (#painel) nao mudou.
