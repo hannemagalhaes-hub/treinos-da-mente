@@ -46,11 +46,18 @@ a{color:inherit}p{margin:0}
 .btn.sig{background:var(--signal);border-color:var(--signal)}
 .btn.sm{padding:8px 16px;font-size:14px}
 @media(max-width:760px){.nav ul{display:none}}
+.navr{display:flex;align-items:center;gap:8px}
+.mbtn{display:none;border:2px solid var(--ink);background:transparent;color:var(--ink);border-radius:999px;padding:6px 14px;font:600 14px var(--fb);cursor:pointer}
+.nav ul li.mob{display:none}
+.nav ul a.on{color:var(--ink);font-weight:700;text-decoration:underline;text-underline-offset:6px;text-decoration-color:var(--signal)}
+.pg-off{display:none!important}
+@media(max-width:760px){.mbtn{display:inline-block}.nav ul.open{display:flex;flex-direction:column;gap:0;position:absolute;top:58px;left:0;right:0;background:#f1f2f8;border-bottom:1px solid var(--line);padding:6px 20px 12px}.nav ul.open li.mob{display:block}.nav ul.open a{display:block;padding:11px 0;font-size:17px}}
+@media(max-width:460px){.logo span{font-size:15px}.logo .mk{width:30px;height:30px}.navr .btn.sm{padding:7px 12px;font-size:13px}}
 </style>
 <header class="nav"><div class="wrap">
 <a class="logo" href="#topo"><img class="mk" src="logo.png" alt="BrainWorks Psicologia e Neuromodulação" width="38" height="38"><span>Brain<b>Works</b> · BrainBooster</span></a>
-<ul><li><a href="#demo">Treinar</a></li><li><a href="#progresso">Progresso</a></li><li><a href="#treinos">Catálogo</a></li><li><a href="#como">Como funciona</a></li><li><a href="#planos">Planos</a></li><li><a href="#app">App</a></li><li><a href="#duvidas">Dúvidas</a></li></ul>
-<a class="btn sm sig" href="#contato" data-paciente="1">Quero treinar</a>
+<ul id="navList"><li class="mob"><a href="#topo">Início</a></li><li><a href="#demo">Treinar</a></li><li><a href="#progresso">Progresso</a></li><li><a href="#treinos">Catálogo</a></li><li><a href="#como">Como funciona</a></li><li><a href="#planos">Planos</a></li><li><a href="#app">App</a></li><li><a href="#duvidas">Dúvidas</a></li></ul>
+<div class="navr"><a class="btn sm sig" href="#contato" data-paciente="1">Quero treinar</a><button class="mbtn" id="navBtn" type="button" aria-expanded="false" aria-controls="navList">Menu</button></div>
 </div></header>
 
 <style>
@@ -67,11 +74,11 @@ a{color:inherit}p{margin:0}
 .door span{font-size:14px;color:var(--ink2)}
 .eeg{display:block;width:100%;height:150px;margin-top:34px}
 </style>
-<section class="hero" id="topo"><div class="wrap" style="position:relative">
+<section class="hero" id="topo" data-pg="topo"><div class="wrap" style="position:relative">
 <img class="hero-logo" src="logo.png" alt="BrainWorks Psicologia e Neuromodulação" width="290" height="290">
 <div class="eyebrow">Neurociência aplicada ao dia a dia</div>
 <h1>Treine a mente <em>entre uma sessão e outra</em></h1>
-<p class="lead">Exercícios de atenção, memória, regulação emocional e sono, criados por uma neuropsicóloga clínica, para você praticar em casa.</p>
+<p class="lead">Exercícios de atenção, memória, regulação emocional e sono, desenvolvidos por uma neurocientista, para você praticar em casa.</p>
 <div class="doors">
 <a class="door" href="#contato" data-paciente="1"><small>Sou paciente</small><strong>Quero treinar</strong><span>Exercícios guiados no celular, sem instalar nada.</span></a>
 </div>
@@ -148,7 +155,7 @@ details.fold summary{cursor:pointer;font:700 16px var(--fb);letter-spacing:.06em
 #exlist .guided{font-size:13px;color:var(--ink2);margin-top:8px;display:block}
 #exlist li .btn.sm{margin-top:10px}
 </style>
-<section class="sec demo" id="demo"><div class="wrap">
+<section class="sec demo" id="demo" data-pg="demo"><div class="wrap">
 <h2>Sessão de treino</h2>
 <p class="sub">Escolha um módulo, a duração e a dificuldade. Cada treino concluído fica registrado neste aparelho e aparece em "Meu progresso". Para mostrar ao seu profissional, use "Copiar protegido" ou "Baixar protegido" em "Meu progresso".</p>
 <div class="gate" id="gate">
@@ -171,6 +178,7 @@ details.fold summary{cursor:pointer;font:700 16px var(--fb);letter-spacing:.06em
 <div class="idrow"><label for="pCod">Seu código ou nome<input id="pCod" placeholder="Código dado pelo seu profissional" autocomplete="off"></label><button class="tog" id="sSnd" type="button" aria-pressed="true">Sons: ligados</button></div>
 <label class="chk" id="pConW" for="pCon" hidden><input type="checkbox" id="pCon"><span>Autorizo o envio dos resultados dos meus treinos ao meu profissional.</span></label>
 <input id="hSearch" type="search" placeholder="Buscar treino ou necessidade (ex.: ansiedade, sono, foco)" aria-label="Buscar treino ou necessidade" autocomplete="off">
+<p class="hint" id="last" aria-live="polite"></p>
 <div id="menu"></div>
 
 <div class="pnl" id="setup" hidden>
@@ -231,7 +239,7 @@ details.fold summary{cursor:pointer;font:700 16px var(--fb);letter-spacing:.06em
 .pbox h3{font-size:20px}
 @media(max-width:820px){.kpis{grid-template-columns:1fr 1fr}.pbox{grid-template-columns:1fr}}
 </style>
-<section class="sec" id="progresso"><div class="wrap">
+<section class="sec" id="progresso" data-pg="progresso"><div class="wrap">
 <h2>Meu progresso</h2>
 <p class="sub">Cada treino concluído fica registrado neste aparelho. Aqui você acompanha os minutos praticados e os acertos ao longo do tempo.</p>
 <div class="prow"><button class="btn sm" id="pEx" type="button">Ver exemplo</button><button class="btn alt sm" id="pCp" type="button">Copiar protegido</button><button class="btn alt sm" id="pDl" type="button">Baixar protegido</button><button class="btn alt sm" id="pClr" type="button">Apagar histórico</button></div>
@@ -276,7 +284,7 @@ details.fold summary{cursor:pointer;font:700 16px var(--fb);letter-spacing:.06em
 .prog b{color:var(--ink)}
 @media(max-width:700px){.prog{grid-template-columns:1fr}}
 </style>
-<section class="sec" id="treinos"><div class="wrap">
+<section class="sec" id="treinos" data-pg="treinos"><div class="wrap">
 <h2>Catálogo de treinos</h2>
 <p class="sub">Oito áreas. Cada exercício mostra para que serve e o tempo estimado. Os que têm o botão "Treinar agora" abrem direto na sessão de treino; "Praticar agora" abre a prática guiada passo a passo na tela. Filtre por área, faixa etária ou palavra.</p>
 <div class="tabs" role="tablist" id="tabs">
@@ -313,7 +321,7 @@ details.fold summary{cursor:pointer;font:700 16px var(--fb);letter-spacing:.06em
 .col li b{display:block}
 @media(max-width:820px){.two{grid-template-columns:1fr}}
 </style>
-<section class="sec" id="como" style="padding-top:0"><div class="wrap">
+<section class="sec" id="como" data-pg="como"><div class="wrap">
 <h2>Como funciona</h2>
 <div class="two" style="grid-template-columns:minmax(0,620px)">
 <div class="col p" id="paciente">
@@ -337,7 +345,7 @@ details.fold summary{cursor:pointer;font:700 16px var(--fb);letter-spacing:.06em
 @media(max-width:820px){.why{grid-template-columns:1fr 1fr}}
 @media(max-width:520px){.why{grid-template-columns:1fr}}
 </style>
-<section class="sec" style="padding-top:0"><div class="wrap">
+<section class="sec" data-pg="topo"><div class="wrap">
 <h2>Por que usar</h2>
 <div class="why">
 <div><h3>Base clínica</h3><p>Conteúdo organizado por quem atende em psicoterapia, neurofeedback e neuromodulação.</p></div>
@@ -360,7 +368,7 @@ details.fold summary{cursor:pointer;font:700 16px var(--fb);letter-spacing:.06em
 .plan em{font-style:normal;font-size:12px;font-weight:600;background:#fde3e0;color:#a32a22;border-radius:6px;padding:1px 6px;margin-left:4px;white-space:nowrap}
 @media(max-width:700px){.plans{grid-template-columns:1fr}.plan.hi{box-shadow:5px 5px 0 var(--ink)}}
 </style>
-<section class="sec" id="planos" style="background:#e6e8f4"><div class="wrap">
+<section class="sec" id="planos" data-pg="planos" style="background:#e6e8f4"><div class="wrap">
 <h2>Plano do paciente</h2>
 <p class="sub">Assinatura mensal.</p>
 <div class="plans" style="grid-template-columns:minmax(0,420px)">
@@ -378,7 +386,7 @@ details.fold summary{cursor:pointer;font:700 16px var(--fb);letter-spacing:.06em
 .faq details[open] summary::after{content:"–"}
 .faq p{margin-top:10px;color:var(--ink2)}
 </style>
-<section class="sec" id="duvidas"><div class="wrap">
+<section class="sec" id="duvidas" data-pg="duvidas"><div class="wrap">
 <h2>Dúvidas frequentes</h2>
 <div class="faq">
 <details><summary>Preciso instalar algum aplicativo?</summary><p>Não. O paciente abre o link no navegador e, se quiser, adiciona à tela inicial do celular.</p></details>
@@ -398,7 +406,7 @@ details.fold summary{cursor:pointer;font:700 16px var(--fb);letter-spacing:.06em
 #ihint{margin-top:12px;color:var(--ink2);font-size:15px}
 @media(max-width:820px){.app{grid-template-columns:1fr}}
 </style>
-<section class="sec" id="app"><div class="wrap">
+<section class="sec" id="app" data-pg="app"><div class="wrap">
 <h2>Use como aplicativo no celular</h2>
 <p class="sub">Não precisa de loja de apps. O treino abre em tela cheia, com ícone próprio na tela inicial.</p>
 <div class="app">
@@ -450,7 +458,7 @@ legend{font:700 19px var(--fd);margin-bottom:8px;padding:0}
 .info{font-size:15px;color:#c9cdf2;line-height:1.6;margin-top:26px}
 @media(max-width:600px){.g2{grid-template-columns:1fr}}
 </style>
-<section class="sec contact" id="contato"><div class="wrap">
+<section class="sec contact" id="contato" data-pg="contato"><div class="wrap">
 <h2>Aderir ou falar com a gente</h2>
 <p class="sub">A adesão tem três passos, por R$ 30,00 por mês.</p>
 <div id="pacFlow" class="box2">
@@ -501,9 +509,9 @@ legend{font:700 19px var(--fd);margin-bottom:8px;padding:0}
 <div class="info"><b>Clínica BrainWorks · Psicologia e Neuromodulação</b><br>Rua Dr. Roberto Tito Liberato, 83, sala 304<br>Residencial Aquarius, São José dos Campos, SP<br>WhatsApp (12) 99672-9851</div>
 </div></section>
 
-<section class="sec" id="painel" style="background:#e6e8f4"><div class="wrap">
-<h2>Painel do profissional</h2>
-<p class="sub">Carregue os registros dos seus pacientes e acompanhe o progresso. Os dados aparecem apenas neste navegador e não ficam salvos aqui.</p>
+<section class="sec" id="painel" data-pg="painel" style="background:#e6e8f4"><div class="wrap">
+<h2>Painel da clínica</h2>
+<p class="sub">Abra os relatórios protegidos que os pacientes enviaram e acompanhe o progresso. Os dados aparecem apenas neste navegador e não ficam salvos aqui.</p>
 <div class="pbox">
 <div hidden><h3>Da planilha Google</h3>
 <label for="fUrl">Endereço da planilha<input id="fUrl" placeholder="https://script.google.com/macros/s/..."></label>
@@ -1364,7 +1372,7 @@ $('sSnd').onclick=function(){sound=!sound;this.setAttribute('aria-pressed',sound
 $('dCp').onclick=()=>BWC.out(csv(),'copy','treino-'+new Date().toISOString().slice(0,10),t=>$('dMsg').textContent=t);
 $('dDl').onclick=()=>BWC.out(csv(),'save','treino-'+new Date().toISOString().slice(0,10),t=>$('dMsg').textContent=t);
 $('dNew').onclick=()=>{S.log=[];S.total=0;$('sNum').value=(+$('sNum').value||1)+1;$('sMod').textContent=0;$('sTime').textContent='00:00';menu();view('menu')};
-window.BWRUN={guided:function(secs){secs.forEach(function(g){g.m.forEach(function(x){MOD[x.id]=guidedMod(x.steps)});SEC.push(g)});menu()},open:function(id){var f=null;SEC.forEach(function(g){g.m.forEach(function(x){if(x.id===id){x.area=g.t;f=x}})});if(!f)return;if($('hubBox').hidden){$('demo').scrollIntoView({behavior:'smooth'});return}setup(f)}};
+window.BWRUN={guided:function(secs){secs.forEach(function(g){g.m.forEach(function(x){MOD[x.id]=guidedMod(x.steps)});SEC.push(g)});menu()},open:function(id){var f=null;SEC.forEach(function(g){g.m.forEach(function(x){if(x.id===id){x.area=g.t;f=x}})});if(!f)return;if(window.irPara)irPara('demo');if($('hubBox').hidden){return}setup(f)}};
 menu();view('menu');
 })();
 /* Catálogo */
@@ -1663,6 +1671,30 @@ pv.textContent=t2;ac.hidden=false;wa.href='https://wa.me/'+CFG.whats+'?text='+en
 cp.onclick=function(){try{navigator.clipboard.writeText(t2).then(function(){cp.textContent='Copiado'},function(){cp.textContent='Selecione e copie acima'})}catch(e){cp.textContent='Selecione e copie acima'}};
 /* Service worker (só funciona na hospedagem própria) */
 try{if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(function(){})}catch(e){}
+})();
+</script>
+<script>
+/* Paginas: cada aba do menu abre sozinha, com o proprio endereco (#pagina) */
+(function(){
+var NOMES={topo:'Início',demo:'Treinar',progresso:'Progresso',treinos:'Catálogo',como:'Como funciona',planos:'Planos',app:'App',duvidas:'Dúvidas',contato:'Quero treinar',painel:'Painel da clínica'};
+var secs=[].slice.call(document.querySelectorAll('section[data-pg]')),atual=null;
+var lista=document.getElementById('navList'),botao=document.getElementById('navBtn');
+function fecha(){lista.classList.remove('open');botao.setAttribute('aria-expanded','false')}
+function mostra(id){
+ if(!NOMES[id])id='topo';
+ fecha();
+ if(id===atual)return;
+ atual=id;
+ secs.forEach(function(s){s.classList.toggle('pg-off',s.getAttribute('data-pg')!==id)});
+ [].slice.call(lista.querySelectorAll('a')).forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+id)});
+ document.title=(id==='topo'?'':NOMES[id]+' · ')+'BrainBooster · BrainWorks';
+ scrollTo(0,0);
+ try{dispatchEvent(new Event('resize'))}catch(e){}
+}
+window.irPara=function(id){if(location.hash!=='#'+id)location.hash=id;mostra(id)};
+botao.onclick=function(){var a=!lista.classList.contains('open');lista.classList.toggle('open',a);botao.setAttribute('aria-expanded',a?'true':'false')};
+addEventListener('hashchange',function(){mostra(location.hash.slice(1))});
+mostra(location.hash.slice(1));
 })();
 </script>
 </body>

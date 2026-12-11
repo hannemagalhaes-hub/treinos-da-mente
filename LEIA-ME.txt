@@ -69,3 +69,12 @@ DOMINIO PROPRIO brainbooster.com.br (11/12/2026)
    O codigo de acesso e o historico ficam guardados por endereco no aparelho:
    quem ja usava o endereco antigo digita o codigo de novo, e o historico
    anterior nao aparece no endereco novo. Quem instalou o app deve instalar de novo.
+
+PAGINAS SEPARADAS (11/12/2026)
+------------------------------
+Cada aba do menu abre sozinha, com o proprio endereco:
+#demo (Treinar), #progresso, #treinos (Catalogo), #como, #planos, #app, #duvidas.
+A pagina inicial mostra a apresentacao e "Por que usar". "Quero treinar" abre #contato.
+O painel da clinica, para abrir os relatorios protegidos dos pacientes, nao aparece
+no menu nem no site: abra pelo endereco do site seguido de #painel.
+Continua sendo um arquivo so (index.html), o que mantem o app funcionando no celular.
