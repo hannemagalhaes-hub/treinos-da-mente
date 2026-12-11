@@ -1,4 +1,4 @@
-COMO PUBLICAR O SITE BRAINWORKS TREINOS DA MENTE
+COMO PUBLICAR O SITE BRAINBOOSTER (BRAINWORKS)
 
 Conteúdo: index.html, manifest.webmanifest, sw.js, logo.png, icon-192.png, icon-512.png.
 Suba os 6 arquivos juntos, na mesma pasta, no mesmo nível.
@@ -49,3 +49,5 @@ CORRECAO DE AUDIO: os bipes com lado (Teste dos fones, EBA e outros) passaram a 
 RETIRADO POR PRECISAR DE SERVIDOR: envio semanal, sessoes online com codigo por paciente, programas guiados de 21 a 30 dias, protocolos de 8 sessoes, kit da sessao protegido por senha e sincronizacao com planilha Google (apps-script.gs removido). Podem voltar quando houver servidor.
 
 SITE SO PARA PACIENTES (10/12/2026): retirada a parte de profissionais: botao "Sou profissional", os planos Essencial, Pro e Clinica e seus links de pagamento, o cadastro de profissional (pagina propria, nota fiscal, contrato de licenca) e os textos de marca propria. A secao Planos mostra so o plano do paciente. O "Painel do profissional" continua, para a clinica ler os relatorios protegidos enviados pelos pacientes.
+
+NOVO NOME (11/12/2026): o site passou a se chamar BrainBooster (antes Treinos da Mente). O endereco do site e o nome do repositorio nao mudaram.

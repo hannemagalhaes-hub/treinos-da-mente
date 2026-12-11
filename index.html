@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BrainWorks Treinos da Mente</title>
+<title>BrainBooster · BrainWorks</title>
 <meta name="theme-color" content="#1a1d4a">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -48,7 +48,7 @@ a{color:inherit}p{margin:0}
 @media(max-width:760px){.nav ul{display:none}}
 </style>
 <header class="nav"><div class="wrap">
-<a class="logo" href="#topo"><img class="mk" src="logo.png" alt="BrainWorks Psicologia e Neuromodulação" width="38" height="38"><span>Brain<b>Works</b> · Treinos da Mente</span></a>
+<a class="logo" href="#topo"><img class="mk" src="logo.png" alt="BrainWorks Psicologia e Neuromodulação" width="38" height="38"><span>Brain<b>Works</b> · BrainBooster</span></a>
 <ul><li><a href="#demo">Treinar</a></li><li><a href="#progresso">Progresso</a></li><li><a href="#treinos">Catálogo</a></li><li><a href="#como">Como funciona</a></li><li><a href="#planos">Planos</a></li><li><a href="#app">App</a></li><li><a href="#duvidas">Dúvidas</a></li></ul>
 <a class="btn sm sig" href="#contato" data-paciente="1">Quero treinar</a>
 </div></header>
@@ -364,7 +364,7 @@ details.fold summary{cursor:pointer;font:700 16px var(--fb);letter-spacing:.06em
 <h2>Plano do paciente</h2>
 <p class="sub">Assinatura mensal.</p>
 <div class="plans" style="grid-template-columns:minmax(0,420px)">
-<div class="plan hi"><h3>Treinos da Mente</h3><div class="for">Para praticar em casa, entre as sessões</div><div class="price" data-preco="Paciente">Valor a definir</div>
+<div class="plan hi"><h3>BrainBooster</h3><div class="for">Para praticar em casa, entre as sessões</div><div class="price" data-preco="Paciente">Valor a definir</div>
 <ul><li>Acesso a todos os exercícios: cognitivo, respiração, EBA, sensoriomotor, sono, emoções e hábitos</li><li>Versões Infantil, Adultos e 60+</li><li>Histórico e gráficos de progresso</li><li>Relatório da prática em arquivo protegido por senha, para enviar ao seu profissional</li></ul>
 <a class="btn sig" href="#contato" data-paciente="1">Quero este plano</a></div>
 </div>
@@ -457,7 +457,7 @@ legend{font:700 19px var(--fd);margin-bottom:8px;padding:0}
 <ol class="steps" id="pSteps"><li class="on">Plano</li><li>Seus dados</li><li>Pagamento</li></ol>
 <div id="pp1">
 <fieldset><legend>Seu plano</legend>
-<label class="opt"><input type="radio" name="pplano" value="Paciente" checked><span><b>Treinos da Mente · Paciente</b><small>Acesso a todos os exercícios: cognitivo, respiração, EBA, sensoriomotor, sono, emoções e hábitos, com histórico e gráficos de progresso</small><small class="pprice" data-pp="Paciente"></small></span></label>
+<label class="opt"><input type="radio" name="pplano" value="Paciente" checked><span><b>BrainBooster · Paciente</b><small>Acesso a todos os exercícios: cognitivo, respiração, EBA, sensoriomotor, sono, emoções e hábitos, com histórico e gráficos de progresso</small><small class="pprice" data-pp="Paciente"></small></span></label>
 </fieldset>
 <fieldset><legend>Faixa etária</legend>
 <label class="opt"><input type="radio" name="pkit" value="Infantil"><span><b>Infantil</b></span></label>
@@ -524,7 +524,7 @@ footer{padding:30px 0;font-size:14px;color:var(--ink2)}
 footer .wrap{display:grid;gap:8px}
 </style>
 <footer><div class="wrap"><div class="foot-in"><img src="logo.png" alt="" width="64" height="64"><div style="display:grid;gap:8px">
-<div><b style="color:var(--ink)">BrainWorks Treinos da Mente</b> · Hanne Magalhães Failla, psicóloga e neuropsicóloga · CRP 06/122325</div>
+<div><b style="color:var(--ink)">BrainBooster · BrainWorks</b> · Hanne Magalhães Failla, psicóloga e neuropsicóloga · CRP 06/122325</div>
 <div>Esta ferramenta não substitui avaliação, diagnóstico nem psicoterapia. Em crise, procure atendimento presencial ou o CVV (188).</div>
 </div></div></div></footer>
 
@@ -1652,13 +1652,13 @@ e.textContent='';var pl=q('pplano'),kit=q('pkit'),pr=CFG.precosPac[pl];
 var t='Plano: '+pl+(pr?' · '+pr+' por mês':'')+'\nFaixa etária: '+kit+'\nNome: '+$('pNome').value.trim()+'\nWhatsApp: '+$('pWh').value.trim()+'\nE-mail: '+$('pMail').value.trim()+($('pProf').value.trim()?'\nProfissional: '+$('pProf').value.trim():'');
 $('pSum').textContent=t;
 var link=CFG.pagamentoPac[pl];$('pPay').hidden=!link;if(link)$('pPay').href=link;
-$('pWa').href='https://wa.me/'+CFG.whats+'?text='+encodeURIComponent('Olá! Quero aderir ao Treinos da Mente.\n'+t);pg(3)};
+$('pWa').href='https://wa.me/'+CFG.whats+'?text='+encodeURIComponent('Olá! Quero aderir ao BrainBooster.\n'+t);pg(3)};
 })();
 /* Paciente */
 var f=$('cform'),pv=$('prev'),ac=$('acts'),wa=$('wa'),cp=$('cp'),t2='';
 f.addEventListener('submit',function(e){e.preventDefault();
 var n=$('nome').value.trim(),a=$('area').value.trim(),m=$('msg').value.trim();
-t2='Olá! Meu nome é '+n+'. Sou paciente'+(a?' ('+a+')':'')+'. '+(m||'Gostaria de saber mais sobre os Treinos da Mente da BrainWorks.');
+t2='Olá! Meu nome é '+n+'. Sou paciente'+(a?' ('+a+')':'')+'. '+(m||'Gostaria de saber mais sobre o BrainBooster da BrainWorks.');
 pv.textContent=t2;ac.hidden=false;wa.href='https://wa.me/'+CFG.whats+'?text='+encodeURIComponent(t2)});
 cp.onclick=function(){try{navigator.clipboard.writeText(t2).then(function(){cp.textContent='Copiado'},function(){cp.textContent='Selecione e copie acima'})}catch(e){cp.textContent='Selecione e copie acima'}};
 /* Service worker (só funciona na hospedagem própria) */
