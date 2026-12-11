@@ -51,3 +51,21 @@ RETIRADO POR PRECISAR DE SERVIDOR: envio semanal, sessoes online com codigo por 
 SITE SO PARA PACIENTES (10/12/2026): retirada a parte de profissionais: botao "Sou profissional", os planos Essencial, Pro e Clinica e seus links de pagamento, o cadastro de profissional (pagina propria, nota fiscal, contrato de licenca) e os textos de marca propria. A secao Planos mostra so o plano do paciente. O "Painel do profissional" continua, para a clinica ler os relatorios protegidos enviados pelos pacientes.
 
 NOVO NOME (11/12/2026): o site passou a se chamar BrainBooster (antes Treinos da Mente). O endereco do site e o nome do repositorio nao mudaram.
+
+DOMINIO PROPRIO brainbooster.com.br (11/12/2026)
+------------------------------------------------
+1) No Registro.br (painel do dominio > DNS > configurar zona DNS),
+   criar estas entradas:
+   - Tipo A, nome em branco: 185.199.108.153
+   - Tipo A, nome em branco: 185.199.109.153
+   - Tipo A, nome em branco: 185.199.110.153
+   - Tipo A, nome em branco: 185.199.111.153
+   - Tipo CNAME, nome www: hannemagalhaes-hub.github.io
+2) No GitHub: repositorio > Settings > Pages > Custom domain:
+   escrever brainbooster.com.br e salvar. Quando o certificado sair
+   (pode levar ate um dia), marcar "Enforce HTTPS".
+   Como o site e publicado pelo GitHub Actions, nao precisa de arquivo CNAME.
+3) O endereco antigo (github.io/treinos-da-mente) passa a levar para o novo.
+   O codigo de acesso e o historico ficam guardados por endereco no aparelho:
+   quem ja usava o endereco antigo digita o codigo de novo, e o historico
+   anterior nao aparece no endereco novo. Quem instalou o app deve instalar de novo.
