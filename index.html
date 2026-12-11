@@ -1365,12 +1365,12 @@ if(x.bin===2){dur=1;lb.hidden=true;seg('suDur',[[1,'1 min']],1,v=>dur=v)}
 else if(x.bin){dur=15;dif=1;lb.hidden=false;seg('suDur',[[1,'1 min (teste)'],[10,'10 min'],[15,'15 min'],[20,'20 min'],[30,'30 min']],15,v=>dur=v);seg('suDif',[[0,'Sem fundo'],[1,'Ruído rosa (suave)'],[2,'Chuva (filtrada)']],1,v=>dif=v)}
 else{lb.hidden=false;seg('suDur',[[1,'1 min (teste)'],[3,'3 min'],[4,'4 min'],[5,'5 min']],3,v=>dur=v);seg('suDif',[[0,'Fácil'],[1,'Médio'],[2,'Difícil']],1,v=>dif=v)}
 view('setup')}
-function start(){audio();const total=dur*60,r={x:sel,dif,dur:total,t0:performance.now(),ok:0,n:0,note:''};S.run=r;
+function start(){if(S.run)finish();audio();const total=dur*60,r={x:sel,dif,dur:total,t0:performance.now(),ok:0,n:0,note:''};S.run=r;
 $('rTitle').textContent=sel.t;$('rHint').textContent=sel.h;$('rScore').textContent='';$('rTime').textContent=sel.guided?'':fmt(total);$('rTime').hidden=!!sel.guided;$('rBar').parentNode.hidden=!!sel.guided;$('rBar').style.width='0%';
 const st=$('stage');st.textContent='';view('run');
 const api={score(v){r.n++;if(v){r.ok++;beep(880,.08)}else beep(200,.15);$('rScore').textContent='Acertos: '+r.ok+' de '+r.n},note(t){r.note=t},beep,end:finish};
 r.clean=MOD[sel.id](st,dif,api)||(()=>{});
-r.iv=setInterval(()=>{const e=(performance.now()-r.t0)/1000,left=Math.max(0,total-e);$('rTime').textContent=fmt(left);$('rBar').style.width=Math.min(100,e/total*100)+'%';if($('sTime'))$('sTime').textContent=fmt(S.total+e);if(left<=0)finish()},200)}
+r.iv=setInterval(()=>{if(S.run!==r){clearInterval(r.iv);return}const e=(performance.now()-r.t0)/1000,left=Math.max(0,total-e);$('rTime').textContent=fmt(left);$('rBar').style.width=Math.min(100,e/total*100)+'%';if($('sTime'))$('sTime').textContent=fmt(S.total+e);if(left<=0)finish()},200)}
 function finish(){const r=S.run;if(!r)return;S.run=null;clearInterval(r.iv);try{r.clean()}catch(e){}
 const e=Math.min(r.dur,(performance.now()-r.t0)/1000);S.total+=e;
 const rec={p:(window.BWREC&&BWREC.paciente())||'sem identificação',m:r.x.t,a:r.x.area||'',d:r.x.guided?'Guiada':r.x.bin?(r.x.bin===2?'Teste':['Sem fundo','Ruído rosa','Chuva'][r.dif]):['Fácil','Médio','Difícil'][r.dif],s:Math.round(e),k:r.ok,n:r.n,o:r.note||'',t:new Date().toISOString()};
@@ -1390,7 +1390,7 @@ $('sSnd').onclick=function(){sound=!sound;this.setAttribute('aria-pressed',sound
 $('dCp').onclick=()=>BWC.out(csv(),'copy','treino-'+new Date().toISOString().slice(0,10),t=>$('dMsg').textContent=t);
 $('dDl').onclick=()=>BWC.out(csv(),'save','treino-'+new Date().toISOString().slice(0,10),t=>$('dMsg').textContent=t);
 $('dNew').onclick=()=>{S.log=[];S.total=0;$('sNum').value=(+$('sNum').value||1)+1;$('sMod').textContent=0;$('sTime').textContent='00:00';menu();view('menu')};
-window.BWRUN={guided:function(secs){secs.forEach(function(g){g.m.forEach(function(x){MOD[x.id]=guidedMod(x.steps)});SEC.push(g)});menu()},open:function(id){var f=null;SEC.forEach(function(g){g.m.forEach(function(x){if(x.id===id){x.area=g.t;f=x}})});if(!f)return;if(window.irPara)irPara('demo');if($('hubBox').hidden){return}setup(f)}};
+window.BWRUN={stop:function(){finish()},guided:function(secs){secs.forEach(function(g){g.m.forEach(function(x){MOD[x.id]=guidedMod(x.steps)});SEC.push(g)});menu()},open:function(id){var f=null;SEC.forEach(function(g){g.m.forEach(function(x){if(x.id===id){x.area=g.t;f=x}})});if(!f)return;if(window.irPara)irPara('demo');if($('hubBox').hidden){return}setup(f)}};
 menu();view('menu');
 })();
 /* Catálogo */
@@ -1668,7 +1668,7 @@ if(on){var pc=$('pCod');if(pc&&!pc.value){pc.value='BW-'+c.slice(2);pc.dispatchE
 function enter(){var c=norm($('gCod').value);if(!c){$('gErr').textContent='Digite o código.';return}
 if(valid(c)){$('gErr').textContent='';$('gCod').value='';set(c);show(c);irPara('demo')}else{$('gErr').textContent='Código não encontrado. Confira as letras e números ou fale com a clínica.'}}
 $('gGo').onclick=enter;$('gCod').addEventListener('keydown',function(e){if(e.key==='Enter')enter()});
-$('gOut').onclick=function(){set('');$('gCod').value='';var pc=$('pCod');if(pc){pc.value='';pc.dispatchEvent(new Event('input',{bubbles:true}));pc.dispatchEvent(new Event('change',{bubbles:true}))}show(null);irPara('topo')};
+$('gOut').onclick=function(){if(window.BWRUN)BWRUN.stop();set('');$('gCod').value='';var pc=$('pCod');if(pc){pc.value='';pc.dispatchEvent(new Event('input',{bubbles:true}));pc.dispatchEvent(new Event('change',{bubbles:true}))}show(null);irPara('topo')};
 var c0=get();show(c0&&valid(c0)?c0:null);
 })();
 (function(){var q=function(n){return document.querySelector('input[name='+n+']:checked').value},ps=['pp1','pp2','pp3'],sl2=document.querySelectorAll('#pSteps li');
